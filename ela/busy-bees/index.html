@@ -39,11 +39,18 @@
   .q{background:var(--card);border-radius:14px;padding:18px 16px;margin:0 0 22px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:6px solid var(--line);position:relative}
   .q.right{border-left-color:var(--ok)}
   .q.wrong{border-left-color:var(--bad)}
+  .q.done{border-left-color:var(--ok)}
+  .q.done .mark{display:block;background:var(--ok-bg);color:var(--ok)}
+  textarea.resp{font:inherit;font-size:1em;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;resize:vertical;line-height:1.5}
+  textarea.resp:focus{outline:none;border-color:var(--brand)}
+  textarea.resp::placeholder{color:#9aa4b2}
+  textarea.resp:disabled{background:#f3f4f6;color:var(--ink)}
+  .starter{color:var(--muted);font-size:.78em;margin-top:6px}
   .mark{display:none;position:absolute;top:14px;right:14px;font-weight:700;border-radius:99px;padding:2px 12px;font-size:.8em}
   .q.right .mark{display:block;background:var(--ok-bg);color:var(--ok)}
   .q.wrong .mark{display:block;background:var(--bad-bg);color:var(--bad)}
   .tag{display:inline-block;font-size:.7em;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
-  .qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:12px;padding-right:110px}
+  .qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:12px;padding-right:170px}
   .num{background:var(--ink);color:#fff;border-radius:6px;padding:0 10px;font-weight:700;flex:none}
   .prompt{font-weight:600}
   .hint{color:var(--muted);font-size:.8em;margin:-4px 0 10px}
@@ -90,7 +97,7 @@
 
   <div class="banner" id="banner"></div>
 
-  <div class="howto"><p><strong>Directions:</strong> Read each part of the story. Then answer the question under it. You can scroll back up to reread the story at any time. Turn in your work at the bottom of the page.</p></div>
+  <div class="howto"><p><strong>Directions:</strong> Read each part of the story. Then answer the question under it in <strong>complete sentences</strong>. Use details from the story. You can scroll back up to reread the story at any time. Turn in your work at the bottom of the page.</p></div>
 
   <!-- ===== Part 1 ===== -->
   <h2 class="section">Part 1: Busy Bees</h2>
@@ -286,74 +293,27 @@ var SHEET_URL  = 'https://script.google.com/macros/s/AKfycbzErVgsBCr9rPTjm2BgkHq
 var ASSIGNMENT = 'ELA Busy Bees';   // tab name in the Google Sheet
 /* ========================= */
 (function(){
-  /* ---------- Questions (answer = letter of correct choice) ---------- */
+  /* ---------- Questions: sentence starters (shown faintly in each box) ---------- */
   var Q = {
-    1: {a:'B', c:[
-      'All kinds of bees make honey.',
-      'Honeybees make honey.',
-      'Honey comes from the beekeeper’s farm store.',
-      'Flowers make honey by themselves.']},
-    2: {a:'C', c:[
-      'They buzz very loudly.',
-      'They like to be near people.',
-      'They live and work together in groups.',
-      'Each bee lives alone in its own flower.']},
-    3: {a:'A', c:[
-      'She is fed royal jelly, which is sweeter than what the other bees eat.',
-      'She is a drone, and drones are the biggest bees.',
-      'She flies to more flowers than the other bees.',
-      'She builds the whole hive by herself.']},
-    4: {a:'D', c:[
-      'He takes all of the honey every time.',
-      'He waits until the bees are asleep.',
-      'He counts how many flowers are in the garden.',
-      'He checks how much honey the bees need for winter and takes only the extra.']},
-    5: {a:'B', c:[
-      'Honey',
-      'Nectar',
-      'Royal jelly',
-      'Water']},
-    6: {a:'A', c:[
-      'There are no flowers, so bees cannot make new honey, and they eat the honey they stored.',
-      'The honey freezes and melts away.',
-      'The beekeeper takes all the honey in winter.',
-      'The queen eats all the honey by herself.']},
-    7: {a:'C', c:[
-      'It tells us which state makes the most honey.',
-      'It shows that bees are dangerous because they have stingers.',
-      'It shows the parts of a bee and the many jobs a worker bee does to help the hive.',
-      'It tells us how to become a beekeeper.']},
-    8: {a:'D', c:[
-      'Inside flowers',
-      'Alone in small holes in the ground',
-      'In the beekeeper’s house',
-      'In a hive with thousands of other bees']},
-    9: {a:'B', c:[
-      'They mix pollen with water and leave it in the sun.',
-      'They drink nectar from flowers, carry it to the hive, put it in cells, and take out extra water.',
-      'They eat royal jelly and turn it into honey.',
-      'The queen lays honey in the cells.']},
-    10: {a:'A', c:[
-      'The bees would have no food for the winter and could die.',
-      'The bees would make more honey in winter.',
-      'Nothing would happen, because bees eat flowers in winter.',
-      'The drones would bring more honey back to the hive.']},
-    11: {a:'C', c:[
-      'Feeding baby bees',
-      'Guarding the hive',
-      'Gathering nectar and pollen from flowers',
-      'Cleaning cells and taking care of eggs']}
+    1: 'Honey comes from ...',
+    2: 'Honeybees are social animals because ...',
+    3: 'I think the queen bee grows larger because ...',
+    4: 'I think a beekeeper knows how much honey to take by ...',
+    5: 'Bees take ... from flowers.',
+    6: 'Honey becomes scarce in winter because ...',
+    7: 'The information in Part 7 helps me understand the central idea because ...',
+    8: 'Bees live ...',
+    9: 'To make honey, bees first ... Then they ...',
+    10: 'If a beekeeper took all of the honey, ...',
+    11: 'A worker bee spends most of its life ... because ...'
   };
-  var LETTERS = ['A','B','C','D'];
   var ids = Object.keys(Q);
+  var MIN_WORDS = 4;   // an answer needs at least this many words to count as answered
 
   document.querySelectorAll('.opts[data-q]').forEach(function(box){
     var id = box.dataset.q;
-    box.innerHTML = Q[id].c.map(function(text, i){
-      var L = LETTERS[i];
-      return '<label class="opt"><input type="radio" name="q'+id+'" value="'+L+'" data-k="choice">'+
-             '<span class="letter">'+L+'.</span><span>'+text+'</span></label>';
-    }).join('');
+    box.innerHTML = '<textarea class="resp" rows="3" data-k="text" placeholder="'+Q[id]+'" aria-label="Your answer to question '+id+'"></textarea>'+
+                    '<div class="starter">Sentence starter: <em>'+Q[id]+'</em></div>';
   });
 
   /* ---------- Saved progress ---------- */
@@ -369,20 +329,22 @@ var ASSIGNMENT = 'ELA Busy Bees';   // tab name in the Google Sheet
   }
   function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
-  function answered(id){ return !!V(id).choice; }
-  function grade(){
-    var out = {}, score = 0;
-    ids.forEach(function(id){ var ok = V(id).choice === Q[id].a; out[id] = ok; if (ok) score++; });
-    return {marks: out, score: score};
+  function words(t){ return String(t||'').trim().split(/\s+/).filter(Boolean).length; }
+  function answered(id){ return words(V(id).text) >= MIN_WORDS; }
+  function tally(){
+    var done = ids.filter(answered).length;
+    return {answered: done};
   }
 
   /* ---------- Send to teacher's Google Sheet ---------- */
+  // score = number of questions answered (written answers are checked by the teacher).
+  // Each result also carries the student's written answer in "answer".
   function sendToTeacher(){
     if (!/^https:\/\/script\.google\.com\//.test(SHEET_URL) || !state.submitted) return;
-    var g = state.result;
     var payload = {
-      assignment: ASSIGNMENT, name: state.name.trim(), score: g.score, total: ids.length,
-      results: ids.map(function(id){ return { q:+id, correct: !!g.marks[id], tries: answered(id) ? 1 : 0 }; })
+      assignment: ASSIGNMENT, name: state.name.trim(), score: state.result.answered, total: ids.length,
+      results: ids.map(function(id){ return { q:+id, correct: answered(id), tries: answered(id) ? 1 : 0, answer: String(V(id).text||'').trim() }; }),
+      answers: ids.map(function(id){ return 'Q'+id+': '+String(V(id).text||'').trim(); }).join('\n')
     };
     try {
       fetch(SHEET_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
@@ -398,11 +360,11 @@ var ASSIGNMENT = 'ELA Busy Bees';   // tab name in the Google Sheet
   document.querySelectorAll('.q[data-id]').forEach(function(card){
     var id = card.dataset.id, v = V(id);
     var mark = document.createElement('span'); mark.className='mark'; card.appendChild(mark);
-    card.querySelectorAll('input[type=radio]').forEach(function(el){
-      el.checked = (v.choice === el.value);
-      el.addEventListener('change', function(){
+    card.querySelectorAll('textarea').forEach(function(el){
+      el.value = v.text || '';
+      el.addEventListener('input', function(){
         if (state.submitted) return;
-        if (el.checked) { V(id).choice = el.value; save(); }
+        V(id).text = el.value; save();
       });
     });
   });
@@ -420,14 +382,14 @@ var ASSIGNMENT = 'ELA Busy Bees';   // tab name in the Google Sheet
     }
     var blank = ids.filter(function(id){ return !answered(id); });
     confirmText.innerHTML = blank.length
-      ? '<strong>You did not answer question'+(blank.length>1?'s ':' ')+blank.join(', ')+'.</strong><br>Blank questions will be marked wrong. Turn it in anyway?'
+      ? '<strong>You did not finish question'+(blank.length>1?'s ':' ')+blank.join(', ')+'.</strong><br>Each answer should be a complete sentence. Turn it in anyway?'
       : '<strong>Are you sure you are finished?</strong><br>After you turn it in, you cannot change your answers.';
     confirmBox.classList.add('show');
   });
   document.getElementById('no').addEventListener('click', function(){ confirmBox.classList.remove('show'); });
   document.getElementById('yes').addEventListener('click', function(){
     if (state.submitted) return;
-    state.result = grade();
+    state.result = tally();
     state.submitted = true;
     state.submittedAt = new Date().toISOString();
     save();
@@ -440,23 +402,19 @@ var ASSIGNMENT = 'ELA Busy Bees';   // tab name in the Google Sheet
     var g = state.result;
     confirmBox.classList.remove('show');
     nameEl.disabled = true;
-    document.querySelectorAll('.q[data-id] input').forEach(function(el){ el.disabled = true; });
+    document.querySelectorAll('.q[data-id] textarea').forEach(function(el){ el.disabled = true; });
     document.querySelectorAll('.q[data-id]').forEach(function(card){
-      var ok = !!g.marks[card.dataset.id];
-      card.classList.add(ok ? 'right' : 'wrong');
-      card.querySelector('.mark').textContent = ok ? '✓ Correct' : '✗ Incorrect';
+      var ok = answered(card.dataset.id);
+      card.classList.add(ok ? 'done' : 'wrong');
+      card.querySelector('.mark').textContent = ok ? '✓ Answered' : '✗ Not finished';
     });
     var when = new Date(state.submittedAt).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
     var banner = document.getElementById('banner');
-    banner.innerHTML = '<span class="big">'+g.score+' / '+ids.length+'</span>Turned in by '+escapeHtml(state.name)+' · '+when;
+    banner.innerHTML = '<span class="big">✓ Turned in</span>'+g.answered+' of '+ids.length+' questions answered · '+escapeHtml(state.name)+' · '+when;
     banner.classList.add('show');
     var st = document.getElementById('status'); st.textContent = '✓ Turned in'; st.classList.add('done');
     go.disabled = true; go.textContent = '✓ Turned in';
-    document.getElementById('turnin-text').innerHTML = 'Your work has been turned in. Your teacher will go over it with you.';
-    document.getElementById('results').innerHTML =
-      '<table class="sum"><thead><tr><th>Question</th><th>Result</th></tr></thead><tbody>'+
-      ids.map(function(id){ return '<tr><td>Question '+id+'</td><td>'+(g.marks[id] ? '<span class="good">✓ Correct</span>' : '<span class="badc">✗ Incorrect</span>')+'</td></tr>'; }).join('')+
-      '</tbody></table>';
+    document.getElementById('turnin-text').innerHTML = 'Your work has been turned in. Your teacher will read your answers and go over them with you.';
   }
   if (state.submitted && state.result) showFinal();
 })();
