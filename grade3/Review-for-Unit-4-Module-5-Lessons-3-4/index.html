@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review for Unit 4 Module 5 Lessons 3-4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<style>
+/* Layout: one centered "worksheet" column like the printed page; gray lesson tab, black square numbers, gray example boxes. */
+:root{
+  --bg:#eceef1; --paper:#ffffff; --ink:#16181c; --muted:#5d636d; --line:#c9cdd4;
+  --tab:#9aa0a8; --box:#eef0f3; --accent:#1f5fbf; --good:#1d7a3e; --goodbg:#e3f4e8; --bad:#b3261e; --badbg:#fbe7e5;
+  --chosen:#dfe9fb; --pen:#1f5fbf;
+  --f:"Lato", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417; --paper:#1c1f24; --ink:#eef0f3; --muted:#a4aab4; --line:#3a3f47; --tab:#4a5059; --box:#262a31;
+  --accent:#7fb0ff; --good:#6fd394; --goodbg:#183424; --bad:#ff8a80; --badbg:#3a1d1b; --chosen:#243554; --pen:#9cc2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121417; --paper:#1c1f24; --ink:#eef0f3; --muted:#a4aab4; --line:#3a3f47; --tab:#4a5059; --box:#262a31;
+  --accent:#7fb0ff; --good:#6fd394; --goodbg:#183424; --bad:#ff8a80; --badbg:#3a1d1b; --chosen:#243554; --pen:#9cc2ff; color-scheme:dark}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 110px}
+.sheet{max-width:860px;margin:0 auto;background:var(--paper);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:24px clamp(16px,4vw,40px) 36px;position:relative;overflow:hidden}
+.tab{position:absolute;top:0;right:0;background:var(--tab);color:#fff;padding:10px 18px 12px;border-bottom-left-radius:10px;min-width:170px}
+.tab small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.9}
+.tab b{font-weight:900;font-size:18px}
+.namebar{display:flex;gap:10px;align-items:center;margin:0 190px 18px 0;flex-wrap:wrap}
+.namebar label{font-weight:700;font-size:14px}
+.namebar input{flex:1;min-width:150px;font:inherit;border:0;border-bottom:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:2px 4px}
+h1{font-weight:900;font-size:clamp(28px,5vw,38px);line-height:1.1;margin:8px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.ican{display:flex;gap:10px;align-items:center;font-weight:700;margin:6px 0 16px;font-size:16px}
+.ican span{border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-weight:900;font-size:13px;white-space:nowrap}
+.directions{background:var(--box);border-radius:8px;padding:10px 14px;font-size:15px;margin-bottom:18px}
+.lesson{display:flex;align-items:center;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+.lesson .pill{background:var(--ink);color:var(--paper);font-weight:900;font-size:13px;padding:4px 12px;border-radius:4px}
+.lesson h2{font-size:21px;font-weight:900;margin:0}
+.sec{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.sec h2{margin:0;font-size:24px;font-weight:900;white-space:nowrap}
+.sec::after{content:"";flex:1;border-top:2.5px dotted var(--ink);min-width:20px}
+.sec .star{font-size:22px}
+.example{background:var(--box);border:1px solid var(--line);border-radius:10px;padding:26px 16px 14px;position:relative;margin:16px 0 18px}
+.example .tag{position:absolute;top:-10px;left:12px;background:var(--ink);color:var(--paper);font-size:11px;font-weight:900;letter-spacing:.05em;padding:3px 10px;border-radius:4px}
+.example p{margin:3px 0}
+.flex{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.flex>*{min-width:0}
+.q{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.q.first{border-top:0}
+.qn{background:var(--ink);color:var(--paper);font-weight:900;font-size:14px;width:24px;height:24px;display:grid;place-items:center;border-radius:2px;margin-top:3px}
+.q p{margin:0 0 8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.row2>.q:nth-child(2){border-left:0}
+@media (max-width:640px){.row2{grid-template-columns:1fr}.namebar{margin-right:0;margin-top:64px}}
+input.b{font:inherit;font-weight:700;color:var(--accent);width:4.2em;text-align:center;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 2px;margin:0 3px;border-radius:0}
+input.b.w2{width:2.6em} input.b.w5{width:5.6em} input.b.w8{width:8em} input.b.w10{width:11em}
+input.b:focus,textarea:focus,.opt:focus-visible,.yn button:focus-visible,.tools button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea.write{width:100%;font:inherit;color:var(--accent);background:transparent;border:1.5px dashed var(--line);border-radius:6px;padding:6px 10px;min-height:64px;resize:vertical}
+.ok{background:var(--goodbg)!important;border-color:var(--good)!important}
+.no{background:var(--badbg)!important;border-color:var(--bad)!important}
+.mc{display:flex;flex-wrap:wrap;gap:8px 14px}
+.opt{font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:4px 14px 4px 6px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.opt .l{width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt.on{background:var(--chosen);border-color:var(--accent)}
+.opt.on .l{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.hint{color:var(--muted);font-size:14px;font-style:italic}
+table.yn{border-collapse:collapse;margin-top:6px}
+table.yn td,table.yn th{padding:6px 12px;text-align:left}
+table.yn th{text-align:center}
+.yn button{font:inherit;width:40px;height:34px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer;font-weight:900}
+.yn button.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.vert{display:inline-grid;grid-template-columns:auto auto;column-gap:8px;font-weight:700;font-size:21px;font-variant-numeric:tabular-nums;margin:4px 0}
+.vert .s{text-align:left;min-width:16px}
+.vert .v{text-align:right}
+.vert .v input.b{width:4.4em;text-align:right;margin:2px 0}
+.vert .carry input.b{width:3.2em;font-size:14px;border-bottom-style:dotted;text-align:right}
+.vert .rule{grid-column:1/-1;border-top:2px solid var(--ink);margin:2px 0}
+.vert .note{font-weight:400;font-size:15px}
+.area{display:inline-grid;margin:22px 0 6px 52px;font-size:16px;position:relative}
+.area .cell{border:2px solid var(--ink);margin:-1px 0 0 -1px;display:grid;place-items:center;min-height:56px;padding:6px}
+.area .cell.g{background:var(--box)}
+.area .top{position:absolute;top:-26px;text-align:center}
+.area .left{position:absolute;left:-50px;width:46px;text-align:right}
+.tens{display:flex;gap:12px;align-items:flex-end}
+.tens .grp{display:flex;gap:3px}
+.tens .rod{width:7px;height:56px;border:1.5px solid var(--ink);background:repeating-linear-gradient(var(--paper) 0 4px,var(--ink) 4px 5.5px)}
+.toolbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.toolbox .card{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px}
+.toolbox h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.talk,.tip{border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;margin:14px 0}
+.talk{background:var(--box)}
+.tip{border-style:dashed}
+.talk b,.tip b{font-weight:900}
+.pad{margin:8px 0 4px;border:1.5px dashed var(--line);border-radius:8px;overflow:hidden}
+.pad .tools{display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--box);font-size:14px;flex-wrap:wrap}
+.pad .tools span{font-weight:700;margin-right:auto}
+.pad .tools button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+.pad .tools button.on{border-color:var(--accent);background:var(--chosen)}
+.pad canvas{display:block;width:100%;touch-action:none;cursor:crosshair;background:var(--paper)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.bar button{font:inherit;font-weight:700;border-radius:8px;padding:8px 18px;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.bar button.main{background:var(--ink);color:var(--paper)}
+.bar .score{font-weight:900}
+.bar .confirm{display:flex;gap:8px;align-items:center}
+.mark{font-weight:900;margin-left:6px}
+@media (prefers-reduced-motion:no-preference){.opt,.yn button{transition:background .12s}}
+</style>
+
+<style>
+.steps{list-style:none;padding:0;margin:12px 0 6px}
+.steps li{display:grid;grid-template-columns:78px 1fr;gap:4px 12px;padding:10px 12px;border-left:5px solid var(--ink);background:var(--paper);border-radius:0 8px 8px 0;margin:8px 0}
+.steps li .sn{font-weight:900;font-size:14px;letter-spacing:.03em;background:var(--ink);color:var(--paper);border-radius:4px;padding:2px 8px;align-self:start;text-align:center}
+.steps li .do{font-weight:700;font-size:19px}
+.steps li .why{grid-column:2;color:var(--muted);font-size:15.5px}
+.steps li.hide{display:none}
+.steps li.last{border-left-style:double;border-left-width:7px}
+.stepbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.stepbtns button{font:inherit;font-weight:700;font-size:15px;border-radius:8px;padding:6px 14px;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.stepbtns button.nx{background:var(--ink);color:var(--paper)}
+.stepbtns button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.prob{font-size:19px;margin:2px 0 4px!important}
+.ans{display:inline-block;border:2.5px solid var(--ink);border-radius:6px;padding:0 10px;font-weight:900;background:var(--paper)}
+.fb{margin:10px 0 0;padding:8px 12px;border-left:5px solid var(--bad);background:var(--badbg);border-radius:0 6px 6px 0;font-size:16px}
+.fb b{font-weight:900}
+.am{display:inline-grid;margin:6px 0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.am .lb{display:grid;place-items:center;padding:4px 8px;color:var(--ink);font-weight:900}
+.am .c{border:2px solid var(--ink);margin:-1px 0 0 -1px;display:grid;place-items:center;padding:8px 6px;min-height:62px}
+.am .c.g{background:var(--box)}
+.am input.b{width:3.6em}
+.yn button.on::after{content:"X"}
+.yn button.on.ok,.yn button.on.no{color:var(--ink)}
+table.yntab{border-collapse:collapse;margin-top:6px}
+table.yntab td,table.yntab th{padding:6px 12px;text-align:left}
+table.yntab th{text-align:center}
+.yn td:first-child{font-weight:700;padding-right:24px}
+.strat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}
+.strat .card{border:2px solid var(--ink);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.strat h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.strat p{margin:0;font-size:16px}
+.inline{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.inline .it{display:flex;gap:8px;align-items:center}
+.vert[data-rows] .v input.b{width:4.4em}
+.printonly{display:none}
+@media print{
+ :root{--bg:#fff;--paper:#fff;--ink:#111;--muted:#444;--line:#999;--box:#eee}
+ body{background:#fff;padding:0;font-size:16px}
+ .namebar{margin-bottom:46px}
+ .sheet{box-shadow:none;max-width:none;padding:0 4px;border-radius:0}
+ .bar,.stepbtns,.pad .tools,.fb,.screenonly{display:none!important}
+ .printonly{display:inline}
+ .steps li.hide{display:grid!important}
+ .steps li{padding:5px 10px;margin:4px 0}
+ .q,.steps li,.am,.vert,.strat .card,table.yntab{break-inside:avoid}
+ .lesson,.sec{break-after:avoid}
+ .example{break-inside:auto}
+ input.b{color:transparent!important;background:transparent!important}
+ .opt.on{background:transparent;border-color:var(--line)} .opt.on .l{background:transparent;color:var(--ink);border-color:var(--ink)}
+ .yn button.on::after{content:""}
+ .pad{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="tab"><small>Unit 4 • Grade 3</small><b>Module 5 Review</b></div>
+<div class="namebar"><label for="student">Name</label><input id="student" autocomplete="off"></div>
+<p class="screenonly" style="margin:0 0 12px;font-weight:700"><a href="Review_for_Unit_4_Module_5_Lessons_3-4.pdf" style="color:var(--accent)">Download a printable copy (PDF)</a></p>
+<h1>Review for Unit 4 Module 5 Lessons 3-4</h1>
+<p class="sub">Lesson 5.3 Use Place-Value Strategies • Lesson 5.4 Multiply Multiples of 10 by 1-Digit Numbers</p>
+<div class="ican"><span>I Can</span>use place value to multiply 1-digit numbers by multiples of 10.</div>
+<div class="directions"><span class="screenonly"><b>How to use this review:</b> Each problem has a <b>Worked Example</b> right above it. Read the example and tap <b>Show step 2</b> to see each step and why it works. Then solve the problem below it. When you finish, tap <b>Check my answers</b>. Green is right. Red means try again, and a hint will show up.</span><span class="printonly"><b>Directions:</b> Read each worked example. Then solve the problem below it the same way. Show your work.</span></div>
+<div class="strat">
+<div class="card"><h3>★ Tens</h3><p>70 is <b>7 tens</b>. 42 tens is <b>420</b>.</p></div>
+<div class="card"><h3>■ Basic Fact First</h3><p>6 × 70: think 6 × 7 = 42. Then make it tens.</p></div>
+<div class="card"><h3>▲ Regroup</h3><p>10 tens = 1 hundred. 54 tens = 5 hundreds 4 tens.</p></div>
+</div>
+<div class="lesson"><span class="pill">Lesson 5.3</span><h2>Use Place-Value Strategies</h2></div>
+<div class="example wex"><span class="tag">WORKED EXAMPLE • FOR QUESTIONS 1-2</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">Find <b>6 × 70</b> using place value.</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">70 = 7 tens</span><span class="why">Look at the tens place. 70 has a 7 in the tens place, so it is 7 tens.</span></li><li><span class="sn">STEP 2</span><span class="do">6 × 70 = 6 × 7 tens</span><span class="why">Put "7 tens" in place of 70.</span></li><li><span class="sn">STEP 3</span><span class="do">6 × 7 = 42, so 6 × 7 tens = 42 tens</span><span class="why">Use the basic fact you already know. The answer is counted in <b>tens</b>.</span></li><li class="last"><span class="sn">STEP 4</span><span class="do">42 tens = <span class="ans">420</span></span><span class="why">To write tens as a number, put a 0 in the ones place.</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div><div style="flex:0 1 auto"><div class="tens" data-groups="6" data-per="7"></div><div class="hint">6 groups of 7 tens = 42 tens</div></div></div></div><div class="row2"><div class="q first"><span class="qn">1</span><div><p>5 × 80 = 5 × <input class="b w2" data-a="8" inputmode="numeric" autocomplete="off" aria-label="answer"> tens</p><p>= <input class="b w2" data-a="40" inputmode="numeric" autocomplete="off" aria-label="answer"> tens = <input class="b " data-a="400" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p class="fb" hidden><b>Hint:</b> Look at the tens place of the multiple of 10. Then use a fact you know.</p></div></div><div class="q first"><span class="qn">2</span><div><p>30 × 6 = <input class="b w2" data-a="3" inputmode="numeric" autocomplete="off" aria-label="answer"> tens × 6</p><p>= <input class="b w2" data-a="18" inputmode="numeric" autocomplete="off" aria-label="answer"> tens = <input class="b " data-a="180" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p class="fb" hidden><b>Hint:</b> Which factor is the multiple of 10? Rename only that one.</p></div></div></div><div class="example wex"><span class="tag">WORKED EXAMPLE • FOR QUESTION 3 • TEST STYLE</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">How many <b>tens</b> are in the product of <b>50 × 9</b>?</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">50 = 5 tens</span><span class="why">Rename the multiple of 10 as tens.</span></li><li><span class="sn">STEP 2</span><span class="do">5 × 9 = 45, so 5 tens × 9 = 45 tens</span><span class="why">Use the basic fact.</span></li><li class="last"><span class="sn">STEP 3</span><span class="do">The question asks for <b>tens</b>: <span class="ans">45 tens</span></span><span class="why">Read the question again! It does not ask for the product (450). It asks how many tens. 450 tens would be much too big.</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div></div></div><div class="q"><span class="qn">3</span><div><p>How many <b>tens</b> are in the product of <b>60 × 7</b>?</p><div class="mc" data-a="B"><button class="opt" data-v="A"><span class="l">A</span>13 tens</button><button class="opt" data-v="B"><span class="l">B</span>42 tens</button><button class="opt" data-v="C"><span class="l">C</span>67 tens</button><button class="opt" data-v="D"><span class="l">D</span>420 tens</button></div><p class="fb" hidden><b>Hint:</b> Read the question one more time. Is it asking for the product, or for something else?</p></div></div><div class="example wex"><span class="tag">WORKED EXAMPLE • FOR QUESTION 4 • TEST STYLE</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">Rebecca has <b>3 boxes</b> with <b>30 shells</b> in each box. Which equation can be used to find the total number of shells?</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">3 boxes of 30 → 3 × 30</span><span class="why">Equal groups means multiply.</span></li><li><span class="sn">STEP 2</span><span class="do">30 = 3 × 10</span><span class="why">Write the multiple of 10 as a fact times 10.</span></li><li class="last"><span class="sn">STEP 3</span><span class="do">3 × 30 = <span class="ans">3 × 3 × 10</span></span><span class="why">Every sign is ×. Choices with + or "+ 0" or "+ 10" change the problem, so they are wrong.</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div></div></div><div class="q"><span class="qn">4</span><div><p>Kai has <b>9 boxes</b> of erasers with <b>20 erasers</b> in each box. Which equation can be used to find the total number of erasers?</p><div class="mc" data-a="D"><button class="opt" data-v="A"><span class="l">A</span>9 × 2 + 0 =</button><button class="opt" data-v="B"><span class="l">B</span>9 + 2 + 10 =</button><button class="opt" data-v="C"><span class="l">C</span>9 × 2 + 10 =</button><button class="opt" data-v="D"><span class="l">D</span>9 × 2 × 10 =</button></div><p class="fb" hidden><b>Hint:</b> Think about how the multiple of 10 can be rewritten. Do all the signs in your choice match that?</p></div></div><div class="example wex"><span class="tag">WORKED EXAMPLE • FOR QUESTION 5</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">Max says <b>8 × 50 = 40</b>. What mistake did Max make?</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">50 = 5 tens, so 8 × 50 = 8 × 5 tens</span><span class="why">Rename 50 as tens.</span></li><li><span class="sn">STEP 2</span><span class="do">8 × 5 = 40, so the answer is 40 <b>tens</b></span><span class="why">Max did the basic fact correctly.</span></li><li><span class="sn">STEP 3</span><span class="do">Max forgot that his answer was in tens</span><span class="why">He wrote 40 ones instead of 40 tens.</span></li><li class="last"><span class="sn">STEP 4</span><span class="do">40 tens = <span class="ans">400</span></span><span class="why">The correct product is 400. Quick check: 8 × 50 must be bigger than 8 × 5 = 40.</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div></div></div><div class="q"><span class="qn">5</span><div><p>Zoe says <b>7 × 60 = 42</b>. What mistake did Zoe make?</p><textarea class="write" aria-label="Explain Zoe's mistake"></textarea><p>The correct product is <input class="b " data-a="420" inputmode="numeric" autocomplete="off" aria-label="answer">.</p><p class="fb" hidden><b>Hint:</b> Is Zoe's answer counting ones or tens?</p></div></div><div class="example wex"><span class="tag">WORKED EXAMPLE • FOR QUESTION 6</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">Which products are equal to <b>24 tens</b>? Choices: 3 × 80, 6 × 40, 8 × 20.</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">3 × 80 → 3 × 8 = 24 → 24 tens ✓</span><span class="why">Find the basic fact inside each choice.</span></li><li><span class="sn">STEP 2</span><span class="do">6 × 40 → 6 × 4 = 24 → 24 tens ✓</span><span class="why">This one also makes 24.</span></li><li><span class="sn">STEP 3</span><span class="do">8 × 20 → 8 × 2 = 16 → 16 tens ✗</span><span class="why">16 tens is not 24 tens.</span></li><li class="last"><span class="sn">STEP 4</span><span class="do">Answer: <span class="ans">3 × 80 and 6 × 40</span></span><span class="why">Check every choice. "Select all" questions often have more than one answer.</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div></div></div><div class="q"><span class="qn">6</span><div><p>Which products are equal to <b>36 tens</b>? Select <b>all</b> the correct answers.</p><div class="mc" data-multi data-a="ABC"><button class="opt" data-v="A"><span class="l">A</span>4 × 90</button><button class="opt" data-v="B"><span class="l">B</span>6 × 60</button><button class="opt" data-v="C"><span class="l">C</span>9 × 40</button><button class="opt" data-v="D"><span class="l">D</span>3 × 60</button><button class="opt" data-v="E"><span class="l">E</span>6 × 30</button></div><p class="fb" hidden><b>Hint:</b> Check every choice, one at a time. There may be more than one.</p></div></div><div class="lesson"><span class="pill">Lesson 5.4</span><h2>Multiply Multiples of 10 by 1-Digit Numbers</h2></div><div class="example wex"><span class="tag">WORKED EXAMPLE • FOR QUESTIONS 7-8</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">Find <b>6 × 90</b>.</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">90 = 9 tens</span><span class="why">Rename the multiple of 10.</span></li><li><span class="sn">STEP 2</span><span class="do">6 × 9 = 54, so 6 × 90 = 54 tens</span><span class="why">Use the basic fact.</span></li><li><span class="sn">STEP 3</span><span class="do">54 tens = 5 hundreds 4 tens</span><span class="why">Regroup: every 10 tens make 1 hundred.</span></li><li class="last"><span class="sn">STEP 4</span><span class="do">5 hundreds 4 tens = <span class="ans">540</span></span><span class="why">Write the hundreds, the tens, and a 0 in the ones place. In the vertical problem, write 540 under the line.</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div><div style="flex:0 1 auto"><div class="vert" data-top="90" data-bot="6" data-carry="no" data-rows="540" data-given="1" data-notes=""></div></div></div></div><div class="q"><span class="qn">7</span><div><p><b>Multiply.</b></p><div class="inline"><span class="it">4 × 90 = <input class="b " data-a="360" inputmode="numeric" autocomplete="off" aria-label="answer"></span><span class="it">60 × 8 = <input class="b " data-a="480" inputmode="numeric" autocomplete="off" aria-label="answer"></span><span class="it">20 × 9 = <input class="b " data-a="180" inputmode="numeric" autocomplete="off" aria-label="answer"></span></div><p class="fb" hidden><b>Hint:</b> Check your basic facts. Then ask: is my answer counted in ones or in tens?</p></div></div><div class="row2"><div class="q"><span class="qn">8</span><div><div class="vert"><span class="s"></span><span class="v">70</span><span class="s">×</span><span class="v">7</span><span class="rule"></span><span class="s"></span><span class="v"><input class="b " data-a="490" inputmode="numeric" autocomplete="off" aria-label="answer"></span></div><p class="fb" hidden><b>Hint:</b> Did you regroup the tens into hundreds?</p></div></div><div class="q"><span class="qn">9</span><div><div class="vert"><span class="s"></span><span class="v">30</span><span class="s">×</span><span class="v">8</span><span class="rule"></span><span class="s"></span><span class="v"><input class="b " data-a="240" inputmode="numeric" autocomplete="off" aria-label="answer"></span></div><p class="fb" hidden><b>Hint:</b> Did you regroup the tens into hundreds?</p></div></div></div><div class="example wex"><span class="tag">WORKED EXAMPLE • FOR QUESTIONS 10-11 • TEST STYLE</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">Olivia has <b>7 bags</b>. She puts <b>20 coins</b> in each bag. How many coins does she put in bags?</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">7 groups of 20 → 7 × 20</span><span class="why">Find the number of groups (7) and how many are in each group (20).</span></li><li><span class="sn">STEP 2</span><span class="do">20 = 2 tens, and 7 × 2 = 14</span><span class="why">Rename 20 and use the basic fact.</span></li><li class="last"><span class="sn">STEP 3</span><span class="do">14 tens = <span class="ans">140 coins</span></span><span class="why">Write the answer with a label.</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div></div></div><div class="row2"><div class="q"><span class="qn">10</span><div><p>Ben has <b>8 bags</b>. He puts <b>30 coins</b> in each bag. How many coins does Ben use?</p><p><input class="b " data-a="240" inputmode="numeric" autocomplete="off" aria-label="answer"> coins</p><p class="fb" hidden><b>Hint:</b> How many groups are there? How many are in each group?</p></div></div><div class="q"><span class="qn">11</span><div><p>Maria has <b>9 packages</b> of pretzels. There are <b>20 pretzels</b> in each package. How many pretzels does Maria have?</p><p><input class="b " data-a="180" inputmode="numeric" autocomplete="off" aria-label="answer"> pretzels</p><p class="fb" hidden><b>Hint:</b> How many groups are there? How many are in each group?</p></div></div></div><div class="example wex"><span class="tag">WORKED EXAMPLE • FOR QUESTION 12 • TWO STEPS</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">Mia buys <b>4 packs</b> of <b>60 stickers</b>. She gives away <b>85</b>. How many stickers are left?</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">Step 1 question: How many stickers did she buy?</span><span class="why">A two-step problem has a hidden question you must answer first.</span></li><li><span class="sn">STEP 2</span><span class="do">4 × 60 = 24 tens = 240 stickers</span><span class="why">Multiply to find the total.</span></li><li><span class="sn">STEP 3</span><span class="do">Step 2: 240 − 85 = 155</span><span class="why">She gives some away, so subtract.</span></li><li class="last"><span class="sn">STEP 4</span><span class="do"><span class="ans">155 stickers</span> are left</span><span class="why">Check: 155 + 85 = 240. ✓</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div></div></div><div class="q"><span class="qn">12</span><div><p>Leo buys <b>5 boxes</b> of <b>40 crayons</b>. He gives away <b>65</b> crayons. How many crayons are left?</p><div class="pad" data-h="160" data-label="Step 1, then Step 2"></div><p><input class="b " data-a="135" inputmode="numeric" autocomplete="off" aria-label="answer"> crayons</p><p class="fb" hidden><b>Hint:</b> What do you need to know before you can answer the question? Then think about which operation comes next.</p></div></div><div class="example wex"><span class="tag">WORKED EXAMPLE • FOR QUESTION 13</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">Which product is the <b>greatest</b>: 5 × 70, 4 × 90, or 6 × 50?</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">5 × 70 = 35 tens = 350</span><span class="why">Find each product.</span></li><li><span class="sn">STEP 2</span><span class="do">4 × 90 = 36 tens = 360</span><span class="why">Keep going. Do not stop at the first one.</span></li><li><span class="sn">STEP 3</span><span class="do">6 × 50 = 30 tens = 300</span><span class="why">Now you have all three.</span></li><li class="last"><span class="sn">STEP 4</span><span class="do">Greatest: <span class="ans">4 × 90</span></span><span class="why">Compare: 360 > 350 > 300. Big factors do not always make the biggest product.</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div></div></div><div class="q"><span class="qn">13</span><div><p>Which product is the <b>greatest</b>?</p><div class="mc" data-a="D"><button class="opt" data-v="A"><span class="l">A</span>3 × 90</button><button class="opt" data-v="B"><span class="l">B</span>5 × 60</button><button class="opt" data-v="C"><span class="l">C</span>7 × 40</button><button class="opt" data-v="D"><span class="l">D</span>4 × 80</button></div><p class="fb" hidden><b>Hint:</b> Find every product before you compare.</p></div></div><div class="tip"><b>Test Tip ★</b> Basic fact first, then tens! If you see a multiple of 10, your answer ends in 0.</div>
+</div>
+<div class="bar"><button id="check" class="main" type="button">Check my answers</button><span id="score" class="score" aria-live="polite"></span>
+<button id="reset" type="button">Start over</button><span id="confirm" class="confirm" hidden>Erase all your answers? <button id="yes" type="button">Yes, erase</button><button id="no" type="button">Keep them</button></span></div>
+
+<script>
+(function(){
+const KEY = 'ws:' + document.title;
+const norm = s => String(s).toLowerCase().replace(/[\s,$]/g,'').replace(/\.$/,'');
+// ---- build vertical problems ----
+document.querySelectorAll('.vert[data-top]').forEach(v=>{
+  const top=v.dataset.top, bot=v.dataset.bot, rows=v.dataset.rows.split('|'), given=(v.dataset.given||'').split('|');
+  const notes=(v.dataset.notes||'').split('|'); let h='';
+  if(v.dataset.carry!=='no') h+=`<span class="s"></span><span class="v carry"><input class="b" aria-label="regrouped digits" inputmode="numeric"></span>`;
+  h+=`<span class="s"></span><span class="v">${top}</span><span class="s">×</span><span class="v">${bot}</span><span class="rule"></span>`;
+  rows.forEach((r,i)=>{
+    const last=i===rows.length-1, plus=i===rows.length-2;
+    if(last) h+=`<span class="rule"></span>`;
+    const cell = given[i]==='1' ? r : `<input class="b" data-a="${r}" inputmode="numeric" aria-label="row ${i+1}">`;
+    h+=`<span class="s">${plus?'+':''}</span><span class="v">${cell}${notes[i]?`<span class="note"> &nbsp;${notes[i]}</span>`:''}</span>`;
+  });
+  v.innerHTML=h;
+});
+// ---- tens rods ----
+document.querySelectorAll('.tens[data-groups]').forEach(t=>{
+  let h=''; for(let g=0;g<+t.dataset.groups;g++){h+='<div class="grp">'+'<div class="rod"></div>'.repeat(+t.dataset.per)+'</div>'} t.innerHTML=h;
+});
+// ---- multiple choice ----
+document.querySelectorAll('.mc').forEach(mc=>{
+  mc.querySelectorAll('.opt').forEach(o=>{o.type='button';o.addEventListener('click',()=>{
+    if(mc.dataset.multi!==undefined){o.classList.toggle('on')} else {mc.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on')}
+    mc.classList.remove('ok','no'); save();
+  })});
+});
+document.querySelectorAll('.yn').forEach(r=>{
+  r.querySelectorAll('button').forEach(b=>{b.type='button';b.addEventListener('click',()=>{
+    r.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');r.classList.remove('ok','no');save();})});
+});
+// ---- drawing pads ----
+document.querySelectorAll('.pad').forEach((p,pi)=>{
+  const h=+(p.dataset.h||200);
+  p.innerHTML=`<div class="tools"><span>${p.dataset.label||'Draw or show your work'}</span><button type="button" class="on" data-t="pen">Pen</button><button type="button" data-t="erase">Eraser</button><button type="button" data-t="clear">Clear</button></div><canvas aria-label="drawing space"></canvas>`;
+  const cv=p.querySelector('canvas'), cx=cv.getContext('2d'); let mode='pen', down=false, last=null;
+  function size(){const img=cv.width?cv.toDataURL():null; const r=window.devicePixelRatio||1; const w=cv.clientWidth||p.clientWidth;
+    cv.width=w*r; cv.height=h*r; cv.style.height=h+'px'; cx.setTransform(r,0,0,r,0,0); cx.lineCap='round'; cx.lineJoin='round';
+    if(img){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,w,h);im.src=img}}
+  size(); let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});
+  const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.addEventListener('pointerdown',e=>{down=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!down)return;const q=pos(e);cx.globalCompositeOperation=mode==='erase'?'destination-out':'source-over';
+    cx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--pen').trim()||'#1f5fbf';cx.lineWidth=mode==='erase'?22:3;
+    cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(q[0],q[1]);cx.stroke();last=q});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>{down=false}));
+  p.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.t==='clear'){cx.clearRect(0,0,cv.width,cv.height);return}
+    mode=b.dataset.t;p.querySelectorAll('.tools button').forEach(x=>x.classList.toggle('on',x===b))}));
+});
+// ---- save / restore typed answers ----
+const fields=()=>[...document.querySelectorAll('input.b, textarea.write, #student')];
+function save(){try{const d={f:fields().map(i=>i.value),m:[...document.querySelectorAll('.opt,.yn button')].map(o=>o.classList.contains('on')?1:0)};localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){fields().forEach((i,k)=>{if(d.f[k]!=null)i.value=d.f[k]});
+  [...document.querySelectorAll('.opt,.yn button')].forEach((o,k)=>o.classList.toggle('on',!!d.m[k]))}}catch(e){}
+document.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('ok','no');save()});
+// ---- check ----
+const score=document.getElementById('score');
+document.getElementById('check').addEventListener('click',()=>{
+  let right=0,total=0;
+  document.querySelectorAll('input.b[data-a]').forEach(i=>{total++;const ok=i.dataset.a.split('/').some(a=>norm(a)===norm(i.value));
+    i.classList.toggle('ok',ok);i.classList.toggle('no',!ok);if(ok)right++});
+  document.querySelectorAll('.mc[data-a]').forEach(mc=>{total++;const pick=[...mc.querySelectorAll('.opt.on')].map(o=>o.dataset.v).sort().join('');
+    const ok=pick===mc.dataset.a.split('').sort().join('');mc.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no'));
+    mc.querySelectorAll('.opt.on').forEach(o=>o.classList.add(ok?'ok':'no'));if(!pick)mc.querySelectorAll('.opt').forEach(o=>o.classList.add('no'));if(ok)right++});
+  document.querySelectorAll('.yn[data-a]').forEach(r=>{total++;const on=r.querySelector('button.on');const ok=!!on&&on.dataset.v===r.dataset.a;
+    r.querySelectorAll('button').forEach(b=>b.classList.remove('ok','no'));(on||r.querySelector('button')).classList.add(ok?'ok':'no');if(ok)right++});
+  score.textContent=`${right} of ${total} correct. Green is right. Red needs another try.`;
+});
+const reset=document.getElementById('reset'), conf=document.getElementById('confirm');
+reset.addEventListener('click',()=>{conf.hidden=false;reset.hidden=true});
+document.getElementById('no').addEventListener('click',()=>{conf.hidden=true;reset.hidden=false});
+document.getElementById('yes').addEventListener('click',()=>{fields().forEach(i=>{if(i.id!=='student')i.value='';i.classList.remove('ok','no')});
+  document.querySelectorAll('.on').forEach(o=>{if(!o.closest('.tools'))o.classList.remove('on')});document.querySelectorAll('.ok,.no').forEach(o=>o.classList.remove('ok','no'));
+  score.textContent='';conf.hidden=true;reset.hidden=false;save()});
+})();
+</script>
+
+<script>
+(function(){
+document.querySelectorAll('.wex').forEach(w=>{
+  const li=[...w.querySelectorAll('.steps li')]; let n=1;
+  const nx=w.querySelector('.nx'), al=w.querySelector('.al');
+  function show(){li.forEach((l,i)=>l.classList.toggle('hide',i>=n)); if(n>=li.length){nx.hidden=true;al.textContent='Hide the steps';}else{nx.hidden=false;al.textContent='Show all steps';nx.textContent='Show step '+(n+1);}}
+  nx.addEventListener('click',()=>{n=Math.min(li.length,n+1);show();li[n-1].scrollIntoView({block:'nearest',behavior:'smooth'})});
+  al.addEventListener('click',()=>{n=(n>=li.length)?1:li.length;show()});
+  show();
+});
+document.getElementById('check').addEventListener('click',()=>{
+  document.querySelectorAll('.q').forEach(q=>{const f=q.querySelector('.fb'); if(f) f.hidden=!q.querySelector('.no');});
+  const s=document.getElementById('score'); if(s && /^(\d+) of \1 /.test(s.textContent)) s.textContent='All correct! You are ready for the test. ★';
+});
+document.getElementById('yes').addEventListener('click',()=>document.querySelectorAll('.fb').forEach(f=>f.hidden=true));
+})();
+</script>
+</body>
+</html>
