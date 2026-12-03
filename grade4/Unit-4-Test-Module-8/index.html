@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 4 Test: Grade 4 Module 8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<style>
+/* Layout: one centered "worksheet" column like the printed page; gray lesson tab, black square numbers, gray example boxes. */
+:root{
+  --bg:#eceef1; --paper:#ffffff; --ink:#16181c; --muted:#5d636d; --line:#c9cdd4;
+  --tab:#9aa0a8; --box:#eef0f3; --accent:#1f5fbf; --good:#1d7a3e; --goodbg:#e3f4e8; --bad:#b3261e; --badbg:#fbe7e5;
+  --chosen:#dfe9fb; --pen:#1f5fbf;
+  --f:"Lato", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417; --paper:#1c1f24; --ink:#eef0f3; --muted:#a4aab4; --line:#3a3f47; --tab:#4a5059; --box:#262a31;
+  --accent:#7fb0ff; --good:#6fd394; --goodbg:#183424; --bad:#ff8a80; --badbg:#3a1d1b; --chosen:#243554; --pen:#9cc2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121417; --paper:#1c1f24; --ink:#eef0f3; --muted:#a4aab4; --line:#3a3f47; --tab:#4a5059; --box:#262a31;
+  --accent:#7fb0ff; --good:#6fd394; --goodbg:#183424; --bad:#ff8a80; --badbg:#3a1d1b; --chosen:#243554; --pen:#9cc2ff; color-scheme:dark}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 110px}
+.sheet{max-width:860px;margin:0 auto;background:var(--paper);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:24px clamp(16px,4vw,40px) 36px;position:relative;overflow:hidden}
+.tab{position:absolute;top:0;right:0;background:var(--tab);color:#fff;padding:10px 18px 12px;border-bottom-left-radius:10px;min-width:170px}
+.tab small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.9}
+.tab b{font-weight:900;font-size:18px}
+.namebar{display:flex;gap:10px;align-items:center;margin:0 190px 18px 0;flex-wrap:wrap}
+.namebar label{font-weight:700;font-size:14px}
+.namebar input{flex:1;min-width:150px;font:inherit;border:0;border-bottom:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:2px 4px}
+h1{font-weight:900;font-size:clamp(28px,5vw,38px);line-height:1.1;margin:8px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.ican{display:flex;gap:10px;align-items:center;font-weight:700;margin:6px 0 16px;font-size:16px}
+.ican span{border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-weight:900;font-size:13px;white-space:nowrap}
+.directions{background:var(--box);border-radius:8px;padding:10px 14px;font-size:15px;margin-bottom:18px}
+.lesson{display:flex;align-items:center;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+.lesson .pill{background:var(--ink);color:var(--paper);font-weight:900;font-size:13px;padding:4px 12px;border-radius:4px}
+.lesson h2{font-size:21px;font-weight:900;margin:0}
+.sec{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.sec h2{margin:0;font-size:24px;font-weight:900;white-space:nowrap}
+.sec::after{content:"";flex:1;border-top:2.5px dotted var(--ink);min-width:20px}
+.sec .star{font-size:22px}
+.example{background:var(--box);border:1px solid var(--line);border-radius:10px;padding:26px 16px 14px;position:relative;margin:16px 0 18px}
+.example .tag{position:absolute;top:-10px;left:12px;background:var(--ink);color:var(--paper);font-size:11px;font-weight:900;letter-spacing:.05em;padding:3px 10px;border-radius:4px}
+.example p{margin:3px 0}
+.flex{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.flex>*{min-width:0}
+.q{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.q.first{border-top:0}
+.qn{background:var(--ink);color:var(--paper);font-weight:900;font-size:14px;width:24px;height:24px;display:grid;place-items:center;border-radius:2px;margin-top:3px}
+.q p{margin:0 0 8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.row2>.q:nth-child(2){border-left:0}
+@media (max-width:640px){.row2{grid-template-columns:1fr}.namebar{margin-right:0;margin-top:64px}}
+input.b{font:inherit;font-weight:700;color:var(--accent);width:4.2em;text-align:center;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 2px;margin:0 3px;border-radius:0}
+input.b.w2{width:2.6em} input.b.w5{width:5.6em} input.b.w8{width:8em} input.b.w10{width:11em}
+input.b:focus,textarea:focus,.opt:focus-visible,.yn button:focus-visible,.tools button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea.write{width:100%;font:inherit;color:var(--accent);background:transparent;border:1.5px dashed var(--line);border-radius:6px;padding:6px 10px;min-height:64px;resize:vertical}
+.ok{background:var(--goodbg)!important;border-color:var(--good)!important}
+.no{background:var(--badbg)!important;border-color:var(--bad)!important}
+.mc{display:flex;flex-wrap:wrap;gap:8px 14px}
+.opt{font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:4px 14px 4px 6px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.opt .l{width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt.on{background:var(--chosen);border-color:var(--accent)}
+.opt.on .l{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.hint{color:var(--muted);font-size:14px;font-style:italic}
+table.yn{border-collapse:collapse;margin-top:6px}
+table.yn td,table.yn th{padding:6px 12px;text-align:left}
+table.yn th{text-align:center}
+.yn button{font:inherit;width:40px;height:34px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer;font-weight:900}
+.yn button.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.vert{display:inline-grid;grid-template-columns:auto auto;column-gap:8px;font-weight:700;font-size:21px;font-variant-numeric:tabular-nums;margin:4px 0}
+.vert .s{text-align:left;min-width:16px}
+.vert .v{text-align:right}
+.vert .v input.b{width:4.4em;text-align:right;margin:2px 0}
+.vert .carry input.b{width:3.2em;font-size:14px;border-bottom-style:dotted;text-align:right}
+.vert .rule{grid-column:1/-1;border-top:2px solid var(--ink);margin:2px 0}
+.vert .note{font-weight:400;font-size:15px}
+.area{display:inline-grid;margin:22px 0 6px 52px;font-size:16px;position:relative}
+.area .cell{border:2px solid var(--ink);margin:-1px 0 0 -1px;display:grid;place-items:center;min-height:56px;padding:6px}
+.area .cell.g{background:var(--box)}
+.area .top{position:absolute;top:-26px;text-align:center}
+.area .left{position:absolute;left:-50px;width:46px;text-align:right}
+.tens{display:flex;gap:12px;align-items:flex-end}
+.tens .grp{display:flex;gap:3px}
+.tens .rod{width:7px;height:56px;border:1.5px solid var(--ink);background:repeating-linear-gradient(var(--paper) 0 4px,var(--ink) 4px 5.5px)}
+.toolbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.toolbox .card{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px}
+.toolbox h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.talk,.tip{border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;margin:14px 0}
+.talk{background:var(--box)}
+.tip{border-style:dashed}
+.talk b,.tip b{font-weight:900}
+.pad{margin:8px 0 4px;border:1.5px dashed var(--line);border-radius:8px;overflow:hidden}
+.pad .tools{display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--box);font-size:14px;flex-wrap:wrap}
+.pad .tools span{font-weight:700;margin-right:auto}
+.pad .tools button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+.pad .tools button.on{border-color:var(--accent);background:var(--chosen)}
+.pad canvas{display:block;width:100%;touch-action:none;cursor:crosshair;background:var(--paper)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.bar button{font:inherit;font-weight:700;border-radius:8px;padding:8px 18px;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.bar button.main{background:var(--ink);color:var(--paper)}
+.bar .score{font-weight:900}
+.bar .confirm{display:flex;gap:8px;align-items:center}
+.mark{font-weight:900;margin-left:6px}
+@media (prefers-reduced-motion:no-preference){.opt,.yn button{transition:background .12s}}
+</style>
+<style>
+.steps{list-style:none;padding:0;margin:12px 0 6px}
+.steps li{display:grid;grid-template-columns:78px 1fr;gap:4px 12px;padding:10px 12px;border-left:5px solid var(--ink);background:var(--paper);border-radius:0 8px 8px 0;margin:8px 0}
+.steps li .sn{font-weight:900;font-size:14px;letter-spacing:.03em;background:var(--ink);color:var(--paper);border-radius:4px;padding:2px 8px;align-self:start;text-align:center}
+.steps li .do{font-weight:700;font-size:19px}
+.steps li .why{grid-column:2;color:var(--muted);font-size:15.5px}
+.steps li.hide{display:none}
+.steps li.last{border-left-style:double;border-left-width:7px}
+.stepbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.stepbtns button{font:inherit;font-weight:700;font-size:15px;border-radius:8px;padding:6px 14px;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.stepbtns button.nx{background:var(--ink);color:var(--paper)}
+.stepbtns button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.prob{font-size:19px;margin:2px 0 4px!important}
+.ans{display:inline-block;border:2.5px solid var(--ink);border-radius:6px;padding:0 10px;font-weight:900;background:var(--paper)}
+.fb{margin:10px 0 0;padding:8px 12px;border-left:5px solid var(--bad);background:var(--badbg);border-radius:0 6px 6px 0;font-size:16px}
+.fb b{font-weight:900}
+.am{display:inline-grid;margin:6px 0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.am .lb{display:grid;place-items:center;padding:4px 8px;color:var(--ink);font-weight:900}
+.am .c{border:2px solid var(--ink);margin:-1px 0 0 -1px;display:grid;place-items:center;padding:8px 6px;min-height:62px}
+.am .c.g{background:var(--box)}
+.am input.b{width:3.6em}
+.yn button.on::after{content:"X"}
+.yn button.on.ok,.yn button.on.no{color:var(--ink)}
+table.yntab{border-collapse:collapse;margin-top:6px}
+table.yntab td,table.yntab th{padding:6px 12px;text-align:left}
+table.yntab th{text-align:center}
+.yn td:first-child{font-weight:700;padding-right:24px}
+.strat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}
+.strat .card{border:2px solid var(--ink);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.strat h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.strat p{margin:0;font-size:16px}
+.inline{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.inline .it{display:flex;gap:8px;align-items:center}
+.vert[data-rows] .v input.b{width:4.4em}
+.printonly{display:none}
+@media print{
+ :root{--bg:#fff;--paper:#fff;--ink:#111;--muted:#444;--line:#999;--box:#eee}
+ body{background:#fff;padding:0;font-size:16px}
+ .namebar{margin-bottom:46px}
+ .sheet{box-shadow:none;max-width:none;padding:0 4px;border-radius:0}
+ .bar,.stepbtns,.pad .tools,.fb,.screenonly{display:none!important}
+ .printonly{display:inline}
+ .steps li.hide{display:grid!important}
+ .steps li{padding:5px 10px;margin:4px 0}
+ .q,.steps li,.am,.vert,.strat .card,table.yntab{break-inside:avoid}
+ .lesson,.sec{break-after:avoid}
+ .example{break-inside:auto}
+ input.b{color:transparent!important;background:transparent!important}
+ .opt.on{background:transparent;border-color:var(--line)} .opt.on .l{background:transparent;color:var(--ink);border-color:var(--ink)}
+ .yn button.on::after{content:""}
+ .pad{break-inside:avoid}
+}
+</style><style>
+.bar #check,.bar #score,.bar #reset,.bar #confirm{display:none!important}
+.locked .opt,.locked .yn button{pointer-events:none}
+.locked .pad{pointer-events:none;opacity:.8}
+.good{background:var(--goodbg)!important;border-color:var(--good)!important}
+.wrong{background:var(--badbg)!important;border-color:var(--bad)!important}
+.mc.good,.mc.wrong,tr.good,tr.wrong{border-radius:8px;outline:2px solid currentColor;outline-offset:3px}
+.mc.good{color:var(--good)} .mc.wrong{color:var(--bad)} .mc .opt{color:var(--ink)}
+.endbox{border:2.5px solid var(--ink);border-radius:12px;padding:16px;margin-top:28px;text-align:center}
+.endbox button{font:inherit;font-weight:900;border-radius:8px;padding:10px 22px;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--paper);margin:6px}
+.endbox button.alt{background:var(--paper);color:var(--ink)}
+.endbox input{font:inherit;font-size:22px;width:7em;text-align:center;border:2px solid var(--ink);border-radius:8px;padding:4px;background:var(--paper);color:var(--ink);letter-spacing:.2em}
+.endbox .big{font-size:22px;font-weight:900;margin:12px 0 6px}
+.endbox .per{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.endbox .per span{border-radius:6px;padding:2px 8px;font-weight:700;font-size:15px;border:1.5px solid var(--line)}
+.endbox .qg{background:var(--goodbg)} .endbox .qb{background:var(--badbg)} .endbox .qp{background:var(--box)}
+.endbox .small{font-size:14px;color:var(--muted)} .endbox .bad{color:var(--bad);font-weight:700}
+.yn button.on::after{content:"X"} table.yntab{border-collapse:collapse;margin-top:6px} table.yntab td,table.yntab th{padding:6px 12px;text-align:left} table.yntab th{text-align:center} .yn td:first-child{font-weight:700;padding-right:24px}
+</style></head>
+<body>
+<div class="sheet">
+<div class="tab"><small>Unit 4 • Grade 4</small><b>Module Test</b></div>
+<div class="namebar"><label for="student">Name</label><input id="student" autocomplete="off"></div>
+<h1>Unit 4 Test: Grade 4 Module 8</h1><p class="sub">Module 8 • Lessons 8.1 – 8.7 • Multiply 2-Digit Numbers</p>
+<div class="directions"><b>Directions:</b> Answer every question. Type in the blanks and tap your choices. Use the work spaces to show your work. Your answers are saved as you go. You will <b>not</b> see if answers are right or wrong. When you finish, tap <b>I'm finished</b> at the bottom.</div>
+<div class="q"><span class="qn">1</span><div><p>The gym has 34 rows of chairs. There are 23 chairs in each row. How many chairs are there in all?</p><div class="mc" data-h="bb6e846c" data-q="1"><button class="opt" data-v="A"><span class="l">A</span>170</button><button class="opt" data-v="B"><span class="l">B</span>682</button><button class="opt" data-v="C"><span class="l">C</span>772</button><button class="opt" data-v="D"><span class="l">D</span>782</button></div></div></div><div class="q"><span class="qn">2</span><div><p>Marco is training for a race. He runs 26 miles a week for 14 weeks. How far does he run?</p><div class="mc" data-h="e4709d5c" data-q="2"><button class="opt" data-v="A"><span class="l">A</span>364 miles</button><button class="opt" data-v="B"><span class="l">B</span>40 miles</button><button class="opt" data-v="C"><span class="l">C</span>130 miles</button><button class="opt" data-v="D"><span class="l">D</span>464 miles</button></div></div></div><div class="q"><span class="qn">3</span><div><p>Ms. Kent drives 31 miles each day for 18 days. The last day she drives an additional 22 miles. Ms. Kent finds the number of miles she drives for the 18 days. If Ms. Kent uses rounding to check whether her answer is reasonable, which equation does she use?</p><div class="mc" data-h="eb5f481c" data-q="3"><button class="opt" data-v="A"><span class="l">A</span>30 × 10 + 20 = 320</button><button class="opt" data-v="B"><span class="l">B</span>30 × 20 + 20 = 620</button><button class="opt" data-v="C"><span class="l">C</span>40 × 20 + 20 = 820</button><button class="opt" data-v="D"><span class="l">D</span>30 × 20 + 30 = 630</button></div></div></div><div class="q"><span class="qn">4</span><div><p>The area model shows the product of two factors.</p><div class="am" style="grid-template-columns:auto 130px 60px"><span class="lb"></span><span class="lb">30</span><span class="lb">1</span><span class="lb">10</span><div class="c g">300</div><div class="c">10</div><span class="lb">6</span><div class="c">180</div><div class="c g">6</div></div><p>What are the two factors?</p><p>Select the <b>two</b> correct answers.</p><div class="mc" data-multi data-h="2362eb4e" data-q="4"><button class="opt" data-v="A"><span class="l">A</span>16</button><button class="opt" data-v="B"><span class="l">B</span>13</button><button class="opt" data-v="C"><span class="l">C</span>30</button><button class="opt" data-v="D"><span class="l">D</span>31</button><button class="opt" data-v="E"><span class="l">E</span>36</button></div></div></div><div class="q"><span class="qn">5</span><div><p>The area model shows part of the products of two numbers. What numbers will correctly complete the model?</p><div class="am" style="grid-template-columns:auto 130px 80px"><span class="lb"></span><span class="lb">50</span><span class="lb">4</span><span class="lb">10</span><div class="c g">500</div><div class="c"><input class="b w2" data-h="7360ba08" data-q="5" inputmode="numeric" autocomplete="off" aria-label="answer"></div><span class="lb">7</span><div class="c"><input class="b " data-h="22f62fbf" data-q="5" inputmode="numeric" autocomplete="off" aria-label="answer"></div><div class="c g">28</div></div></div></div><div class="q"><span class="qn">6</span><div><p>24 × 37 = <input class="b w5" data-h="38d6aed3" data-q="6" inputmode="numeric" autocomplete="off" aria-label="answer"></p><div class="pad" data-h="150" data-label="Show your work"></div></div></div><div class="q"><span class="qn">7</span><div><p>53 × 18 = <input class="b w5" data-h="2a981718" data-q="7" inputmode="numeric" autocomplete="off" aria-label="answer"></p><div class="pad" data-h="150" data-label="Show your work"></div></div></div><div class="q"><span class="qn">8</span><div><p>60 × 29 = <input class="b w5" data-h="f002c603" data-q="8" inputmode="numeric" autocomplete="off" aria-label="answer"></p><div class="pad" data-h="150" data-label="Show your work"></div></div></div><div class="q"><span class="qn">9</span><div><p>Use the Distributive Property to multiply. Complete the equation to find the product.</p><p>17 × 30 = (<input class="b w2" data-h="40d71b31" data-q="9" inputmode="numeric" autocomplete="off" aria-label="answer"> × 30) + (<input class="b w2" data-h="9259f022" data-q="9" inputmode="numeric" autocomplete="off" aria-label="answer"> × 30) = 300 + <input class="b " data-h="9654fe7d" data-q="9" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b " data-h="ea25d42f" data-q="9" inputmode="numeric" autocomplete="off" aria-label="answer"></p></div></div><div class="q"><span class="qn">10</span><div><p>What multiplication equation does the area model show?</p><div class="am" style="grid-template-columns:auto 120px 60px"><span class="lb"></span><span class="lb">50</span><span class="lb">2</span><span class="lb">30</span><div class="c g">1,500</div><div class="c">60</div><span class="lb">6</span><div class="c">300</div><div class="c g">12</div></div><p><input class="b w2" data-h="513021db,4d2b9e61" data-q="10" inputmode="numeric" autocomplete="off" aria-label="answer"> × <input class="b w2" data-h="4d6544c0,d1570a02" data-q="10" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b " data-h="80bfad30" data-q="10" inputmode="numeric" autocomplete="off" aria-label="answer"></p></div></div><div class="q"><span class="qn">11</span><div><p>Mia and Jon are writing a comic book. Mia writes 13 pages, and Jon writes 15 pages. They want to make one copy for each of the 34 students in their grade. How many sheets of paper will they need for the 34 copies?</p><div class="pad" data-h="150" data-label="Show your work"></div><p><input class="b " data-h="be14eff3" data-q="11" inputmode="numeric" autocomplete="off" aria-label="answer"> sheets of paper</p></div></div><div class="q"><span class="qn">12</span><div><p>Kayla sells 26 caps for $14 each and 17 bags for $23 each at the school store. How much money does Kayla collect for caps and bags?</p><div class="pad" data-h="150" data-label="Show your work"></div><p>$ <input class="b " data-h="e820797f" data-q="12" inputmode="numeric" autocomplete="off" aria-label="answer"></p></div></div><div class="q"><span class="qn">13</span><div><p>A school has 13 buses with 27 seats on each bus. There are 18 empty seats.</p><p><b>Part A</b></p><p>What is the number of passengers on the buses?</p><div class="pad" data-h="130" data-label="Show your work"></div><p><input class="b " data-h="656798e2" data-q="13" inputmode="numeric" autocomplete="off" aria-label="answer"> passengers</p><p style="margin-top:8px"><b>Part B</b></p><p>The principal wants to check whether the answer is reasonable. Which numbers should the principal use in an equation to find a reasonable estimate?</p><p>Select the <b>three</b> correct answers.</p><div class="mc" data-multi data-h="ad878266" data-q="13"><button class="opt" data-v="A"><span class="l">A</span>10</button><button class="opt" data-v="B"><span class="l">B</span>20</button><button class="opt" data-v="C"><span class="l">C</span>30</button><button class="opt" data-v="D"><span class="l">D</span>40</button><button class="opt" data-v="E"><span class="l">E</span>50</button></div></div></div><div class="endbox">
+<div id="fin"><p><b>All done?</b> Check that you answered every question. Then tap the button.</p>
+<button type="button" id="finish">I'm finished</button><p id="finmsg" class="bad" aria-live="polite"></p>
+<div id="sure" hidden><p><b>Are you sure?</b> After you turn it in, you cannot change your answers.</p><button type="button" id="submit">Yes, turn it in</button><button type="button" class="alt" id="back">Go back</button></div></div>
+<div id="teacher" hidden><p class="big">Your test is turned in. ★</p><p>Raise your hand. Your teacher will check your score.</p>
+<p><label for="tcode"><b>Teacher code:</b></label> <input id="tcode" type="password" inputmode="numeric" autocomplete="off"> <button type="button" id="unlock">Show score</button></p><div id="result" aria-live="polite"></div></div>
+</div></div><div class="bar" hidden><button id="check" class="main" type="button">Check my answers</button><span id="score" class="score" aria-live="polite"></span>
+<button id="reset" type="button">Start over</button><span id="confirm" class="confirm" hidden>Erase all your answers? <button id="yes" type="button">Yes, erase</button><button id="no" type="button">Keep them</button></span></div>
+<script>
+(function(){
+const KEY = 'ws:' + document.title;
+const norm = s => String(s).toLowerCase().replace(/[\s,$]/g,'').replace(/\.$/,'');
+// ---- build vertical problems ----
+document.querySelectorAll('.vert[data-top]').forEach(v=>{
+  const top=v.dataset.top, bot=v.dataset.bot, rows=v.dataset.rows.split('|'), given=(v.dataset.given||'').split('|');
+  const notes=(v.dataset.notes||'').split('|'); let h='';
+  if(v.dataset.carry!=='no') h+=`<span class="s"></span><span class="v carry"><input class="b" aria-label="regrouped digits" inputmode="numeric"></span>`;
+  h+=`<span class="s"></span><span class="v">${top}</span><span class="s">×</span><span class="v">${bot}</span><span class="rule"></span>`;
+  rows.forEach((r,i)=>{
+    const last=i===rows.length-1, plus=i===rows.length-2;
+    if(last) h+=`<span class="rule"></span>`;
+    const cell = given[i]==='1' ? r : `<input class="b" data-a="${r}" inputmode="numeric" aria-label="row ${i+1}">`;
+    h+=`<span class="s">${plus?'+':''}</span><span class="v">${cell}${notes[i]?`<span class="note"> &nbsp;${notes[i]}</span>`:''}</span>`;
+  });
+  v.innerHTML=h;
+});
+// ---- tens rods ----
+document.querySelectorAll('.tens[data-groups]').forEach(t=>{
+  let h=''; for(let g=0;g<+t.dataset.groups;g++){h+='<div class="grp">'+'<div class="rod"></div>'.repeat(+t.dataset.per)+'</div>'} t.innerHTML=h;
+});
+// ---- multiple choice ----
+document.querySelectorAll('.mc').forEach(mc=>{
+  mc.querySelectorAll('.opt').forEach(o=>{o.type='button';o.addEventListener('click',()=>{
+    if(mc.dataset.multi!==undefined){o.classList.toggle('on')} else {mc.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on')}
+    mc.classList.remove('ok','no'); save();
+  })});
+});
+document.querySelectorAll('.yn').forEach(r=>{
+  r.querySelectorAll('button').forEach(b=>{b.type='button';b.addEventListener('click',()=>{
+    r.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');r.classList.remove('ok','no');save();})});
+});
+// ---- drawing pads ----
+document.querySelectorAll('.pad').forEach((p,pi)=>{
+  const h=+(p.dataset.h||200);
+  p.innerHTML=`<div class="tools"><span>${p.dataset.label||'Draw or show your work'}</span><button type="button" class="on" data-t="pen">Pen</button><button type="button" data-t="erase">Eraser</button><button type="button" data-t="clear">Clear</button></div><canvas aria-label="drawing space"></canvas>`;
+  const cv=p.querySelector('canvas'), cx=cv.getContext('2d'); let mode='pen', down=false, last=null;
+  function size(){const img=cv.width?cv.toDataURL():null; const r=window.devicePixelRatio||1; const w=cv.clientWidth||p.clientWidth;
+    cv.width=w*r; cv.height=h*r; cv.style.height=h+'px'; cx.setTransform(r,0,0,r,0,0); cx.lineCap='round'; cx.lineJoin='round';
+    if(img){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,w,h);im.src=img}}
+  size(); let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});
+  const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.addEventListener('pointerdown',e=>{down=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!down)return;const q=pos(e);cx.globalCompositeOperation=mode==='erase'?'destination-out':'source-over';
+    cx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--pen').trim()||'#1f5fbf';cx.lineWidth=mode==='erase'?22:3;
+    cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(q[0],q[1]);cx.stroke();last=q});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>{down=false}));
+  p.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.t==='clear'){cx.clearRect(0,0,cv.width,cv.height);return}
+    mode=b.dataset.t;p.querySelectorAll('.tools button').forEach(x=>x.classList.toggle('on',x===b))}));
+});
+// ---- save / restore typed answers ----
+const fields=()=>[...document.querySelectorAll('input.b, textarea.write, #student')];
+function save(){try{const d={f:fields().map(i=>i.value),m:[...document.querySelectorAll('.opt,.yn button')].map(o=>o.classList.contains('on')?1:0)};localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){fields().forEach((i,k)=>{if(d.f[k]!=null)i.value=d.f[k]});
+  [...document.querySelectorAll('.opt,.yn button')].forEach((o,k)=>o.classList.toggle('on',!!d.m[k]))}}catch(e){}
+document.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('ok','no');save()});
+// ---- check ----
+const score=document.getElementById('score');
+document.getElementById('check').addEventListener('click',()=>{
+  let right=0,total=0;
+  document.querySelectorAll('input.b[data-a]').forEach(i=>{total++;const ok=i.dataset.a.split('/').some(a=>norm(a)===norm(i.value));
+    i.classList.toggle('ok',ok);i.classList.toggle('no',!ok);if(ok)right++});
+  document.querySelectorAll('.mc[data-a]').forEach(mc=>{total++;const pick=[...mc.querySelectorAll('.opt.on')].map(o=>o.dataset.v).sort().join('');
+    const ok=pick===mc.dataset.a.split('').sort().join('');mc.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no'));
+    mc.querySelectorAll('.opt.on').forEach(o=>o.classList.add(ok?'ok':'no'));if(!pick)mc.querySelectorAll('.opt').forEach(o=>o.classList.add('no'));if(ok)right++});
+  document.querySelectorAll('.yn[data-a]').forEach(r=>{total++;const on=r.querySelector('button.on');const ok=!!on&&on.dataset.v===r.dataset.a;
+    r.querySelectorAll('button').forEach(b=>b.classList.remove('ok','no'));(on||r.querySelector('button')).classList.add(ok?'ok':'no');if(ok)right++});
+  score.textContent=`${right} of ${total} correct. Green is right. Red needs another try.`;
+});
+const reset=document.getElementById('reset'), conf=document.getElementById('confirm');
+reset.addEventListener('click',()=>{conf.hidden=false;reset.hidden=true});
+document.getElementById('no').addEventListener('click',()=>{conf.hidden=true;reset.hidden=false});
+document.getElementById('yes').addEventListener('click',()=>{fields().forEach(i=>{if(i.id!=='student')i.value='';i.classList.remove('ok','no')});
+  document.querySelectorAll('.on').forEach(o=>{if(!o.closest('.tools'))o.classList.remove('on')});document.querySelectorAll('.ok,.no').forEach(o=>o.classList.remove('ok','no'));
+  score.textContent='';conf.hidden=true;reset.hidden=false;save()});
+})();
+</script>
+<script>
+(function(){
+const SALT='u4t:', CODEH='0a31d681', TITLE=document.title, DONE='done:'+TITLE;
+function fnv(s){let h=0x811c9dc5;const b=new TextEncoder().encode(s);for(const c of b){h^=c;h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')}
+const norm=s=>String(s).toLowerCase().replace(/[\s,$]/g,'').replace(/\.$/,'');
+const ok=(el,i,val)=>el.dataset.h.split(',').includes(fnv(SALT+i+norm(val)));
+function items(){ // ordered list of graded elements with ids
+  const out=[], cnt={};
+  document.querySelectorAll('input.b[data-h], .mc[data-h], tr.yn[data-h]').forEach(el=>{const q=el.dataset.q;cnt[q]=(cnt[q]||0)+1;out.push({el,q,id:q+'.'+cnt[q]})});
+  return out;}
+function value(el){ if(el.matches('input'))return el.value;
+  if(el.matches('.mc'))return [...el.querySelectorAll('.opt.on')].map(o=>o.dataset.v).sort().join('');
+  const b=el.querySelector('button.on');return b?b.dataset.v:'';}
+const fin=document.getElementById('finish'), sure=document.getElementById('sure'), panel=document.getElementById('teacher'), msg=document.getElementById('finmsg');
+function lock(){document.querySelector('.sheet').classList.add('locked');document.querySelectorAll('.sheet input, .sheet textarea').forEach(i=>{if(i.id!=='tcode')i.readOnly=true});
+  document.getElementById('fin').hidden=true;panel.hidden=false;}
+let done=false;try{done=localStorage.getItem(DONE)==='1'}catch(e){}
+if(done)lock();
+fin.addEventListener('click',()=>{const nm=document.getElementById('student');if(!nm.value.trim()){msg.textContent='Please type your name at the top first.';nm.focus();return}
+  msg.textContent='';sure.hidden=false;fin.hidden=true;});
+document.getElementById('back').addEventListener('click',()=>{sure.hidden=true;fin.hidden=false});
+document.getElementById('submit').addEventListener('click',()=>{try{localStorage.setItem(DONE,'1')}catch(e){};lock();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})});
+document.getElementById('unlock').addEventListener('click',()=>{
+  const c=document.getElementById('tcode'), out=document.getElementById('result');
+  if(fnv(SALT+'teacher'+c.value.trim())!==CODEH){out.innerHTML='<p class="bad">That code is not right.</p>';return}
+  let right=0,total=0;const per={};
+  items().forEach(({el,q,id})=>{const g=ok(el,id,value(el));total++;if(g)right++;per[q]=per[q]||[0,0];per[q][1]++;if(g)per[q][0]++;
+    el.classList.toggle('good',g);el.classList.toggle('wrong',!g);});
+  const pct=Math.round(100*right/total);
+  let rows='';Object.keys(per).sort((a,b)=>a-b).forEach(q=>{const [r,t]=per[q];rows+=`<span class="${r===t?'qg':(r?'qp':'qb')}">${q}: ${r}/${t}</span>`});
+  out.innerHTML=`<p class="big">${document.getElementById('student').value} &nbsp;•&nbsp; ${right} of ${total} points &nbsp;•&nbsp; ${pct}%</p><p class="per">${rows}</p><p class="small">Green = all parts right, gray = some parts right, red = none right. Answers on the test are now marked.</p><button type="button" id="clear">Clear test for the next student</button>`;
+  document.getElementById('clear').addEventListener('click',()=>{if(!document.getElementById('clear').dataset.sure){document.getElementById('clear').dataset.sure=1;document.getElementById('clear').textContent='Tap again to erase everything';return}
+    try{localStorage.removeItem(DONE);localStorage.removeItem('ws:'+TITLE)}catch(e){};location.reload()});
+});
+})();
+</script></body></html>
