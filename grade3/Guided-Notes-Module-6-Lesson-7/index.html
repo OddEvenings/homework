@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade 3 Lesson 6.7 Guided Notes: Division Rules for 1 and 0</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<style>
+/* Layout: one centered "worksheet" column like the printed page; gray lesson tab, black square numbers, gray example boxes. */
+:root{
+  --bg:#eceef1; --paper:#ffffff; --ink:#16181c; --muted:#5d636d; --line:#c9cdd4;
+  --tab:#9aa0a8; --box:#eef0f3; --accent:#1f5fbf; --good:#1d7a3e; --goodbg:#e3f4e8; --bad:#b3261e; --badbg:#fbe7e5;
+  --chosen:#dfe9fb; --pen:#1f5fbf;
+  --f:"Lato", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417; --paper:#1c1f24; --ink:#eef0f3; --muted:#a4aab4; --line:#3a3f47; --tab:#4a5059; --box:#262a31;
+  --accent:#7fb0ff; --good:#6fd394; --goodbg:#183424; --bad:#ff8a80; --badbg:#3a1d1b; --chosen:#243554; --pen:#9cc2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121417; --paper:#1c1f24; --ink:#eef0f3; --muted:#a4aab4; --line:#3a3f47; --tab:#4a5059; --box:#262a31;
+  --accent:#7fb0ff; --good:#6fd394; --goodbg:#183424; --bad:#ff8a80; --badbg:#3a1d1b; --chosen:#243554; --pen:#9cc2ff; color-scheme:dark}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 110px}
+.sheet{max-width:860px;margin:0 auto;background:var(--paper);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:24px clamp(16px,4vw,40px) 36px;position:relative;overflow:hidden}
+.tab{position:absolute;top:0;right:0;background:var(--tab);color:#fff;padding:10px 18px 12px;border-bottom-left-radius:10px;min-width:170px}
+.tab small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.9}
+.tab b{font-weight:900;font-size:18px}
+.namebar{display:flex;gap:10px;align-items:center;margin:0 190px 18px 0;flex-wrap:wrap}
+.namebar label{font-weight:700;font-size:14px}
+.namebar input{flex:1;min-width:150px;font:inherit;border:0;border-bottom:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:2px 4px}
+h1{font-weight:900;font-size:clamp(28px,5vw,38px);line-height:1.1;margin:8px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.ican{display:flex;gap:10px;align-items:center;font-weight:700;margin:6px 0 16px;font-size:16px}
+.ican span{border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-weight:900;font-size:13px;white-space:nowrap}
+.directions{background:var(--box);border-radius:8px;padding:10px 14px;font-size:15px;margin-bottom:18px}
+.lesson{display:flex;align-items:center;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+.lesson .pill{background:var(--ink);color:var(--paper);font-weight:900;font-size:13px;padding:4px 12px;border-radius:4px}
+.lesson h2{font-size:21px;font-weight:900;margin:0}
+.sec{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.sec h2{margin:0;font-size:24px;font-weight:900;white-space:nowrap}
+.sec::after{content:"";flex:1;border-top:2.5px dotted var(--ink);min-width:20px}
+.sec .star{font-size:22px}
+.example{background:var(--box);border:1px solid var(--line);border-radius:10px;padding:26px 16px 14px;position:relative;margin:16px 0 18px}
+.example .tag{position:absolute;top:-10px;left:12px;background:var(--ink);color:var(--paper);font-size:11px;font-weight:900;letter-spacing:.05em;padding:3px 10px;border-radius:4px}
+.example p{margin:3px 0}
+.flex{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.flex>*{min-width:0}
+.q{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.q.first{border-top:0}
+.qn{background:var(--ink);color:var(--paper);font-weight:900;font-size:14px;width:24px;height:24px;display:grid;place-items:center;border-radius:2px;margin-top:3px}
+.q p{margin:0 0 8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.row2>.q:nth-child(2){border-left:0}
+@media (max-width:640px){.row2{grid-template-columns:1fr}.namebar{margin-right:0;margin-top:64px}}
+input.b{font:inherit;font-weight:700;color:var(--accent);width:4.2em;text-align:center;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 2px;margin:0 3px;border-radius:0}
+input.b.w2{width:2.6em} input.b.w5{width:5.6em} input.b.w8{width:8em} input.b.w10{width:11em}
+input.b:focus,textarea:focus,.opt:focus-visible,.yn button:focus-visible,.tools button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea.write{width:100%;font:inherit;color:var(--accent);background:transparent;border:1.5px dashed var(--line);border-radius:6px;padding:6px 10px;min-height:64px;resize:vertical}
+.ok{background:var(--goodbg)!important;border-color:var(--good)!important}
+.no{background:var(--badbg)!important;border-color:var(--bad)!important}
+.mc{display:flex;flex-wrap:wrap;gap:8px 14px}
+.opt{font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:4px 14px 4px 6px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.opt .l{width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt.on{background:var(--chosen);border-color:var(--accent)}
+.opt.on .l{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.hint{color:var(--muted);font-size:14px;font-style:italic}
+table.yn{border-collapse:collapse;margin-top:6px}
+table.yn td,table.yn th{padding:6px 12px;text-align:left}
+table.yn th{text-align:center}
+.yn button{font:inherit;width:40px;height:34px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer;font-weight:900}
+.yn button.on{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.vert{display:inline-grid;grid-template-columns:auto auto;column-gap:8px;font-weight:700;font-size:21px;font-variant-numeric:tabular-nums;margin:4px 0}
+.vert .s{text-align:left;min-width:16px}
+.vert .v{text-align:right}
+.vert .v input.b{width:4.4em;text-align:right;margin:2px 0}
+.vert .carry input.b{width:3.2em;font-size:14px;border-bottom-style:dotted;text-align:right}
+.vert .rule{grid-column:1/-1;border-top:2px solid var(--ink);margin:2px 0}
+.vert .note{font-weight:400;font-size:15px}
+.area{display:inline-grid;margin:22px 0 6px 52px;font-size:16px;position:relative}
+.area .cell{border:2px solid var(--ink);margin:-1px 0 0 -1px;display:grid;place-items:center;min-height:56px;padding:6px}
+.area .cell.g{background:var(--box)}
+.area .top{position:absolute;top:-26px;text-align:center}
+.area .left{position:absolute;left:-50px;width:46px;text-align:right}
+.tens{display:flex;gap:12px;align-items:flex-end}
+.tens .grp{display:flex;gap:3px}
+.tens .rod{width:7px;height:56px;border:1.5px solid var(--ink);background:repeating-linear-gradient(var(--paper) 0 4px,var(--ink) 4px 5.5px)}
+.toolbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.toolbox .card{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:12px}
+.toolbox h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.talk,.tip{border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;margin:14px 0}
+.talk{background:var(--box)}
+.tip{border-style:dashed}
+.talk b,.tip b{font-weight:900}
+.pad{margin:8px 0 4px;border:1.5px dashed var(--line);border-radius:8px;overflow:hidden}
+.pad .tools{display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--box);font-size:14px;flex-wrap:wrap}
+.pad .tools span{font-weight:700;margin-right:auto}
+.pad .tools button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+.pad .tools button.on{border-color:var(--accent);background:var(--chosen)}
+.pad canvas{display:block;width:100%;touch-action:none;cursor:crosshair;background:var(--paper)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.bar button{font:inherit;font-weight:700;border-radius:8px;padding:8px 18px;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.bar button.main{background:var(--ink);color:var(--paper)}
+.bar .score{font-weight:900}
+.bar .confirm{display:flex;gap:8px;align-items:center}
+.mark{font-weight:900;margin-left:6px}
+@media (prefers-reduced-motion:no-preference){.opt,.yn button{transition:background .12s}}
+</style>
+
+<style>
+.steps{list-style:none;padding:0;margin:12px 0 6px}
+.steps li{display:grid;grid-template-columns:78px 1fr;gap:4px 12px;padding:10px 12px;border-left:5px solid var(--ink);background:var(--paper);border-radius:0 8px 8px 0;margin:8px 0}
+.steps li .sn{font-weight:900;font-size:14px;letter-spacing:.03em;background:var(--ink);color:var(--paper);border-radius:4px;padding:2px 8px;align-self:start;text-align:center}
+.steps li .do{font-weight:700;font-size:19px}
+.steps li .why{grid-column:2;color:var(--muted);font-size:15.5px}
+.steps li.hide{display:none}
+.steps li.last{border-left-style:double;border-left-width:7px}
+.stepbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.stepbtns button{font:inherit;font-weight:700;font-size:15px;border-radius:8px;padding:6px 14px;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.stepbtns button.nx{background:var(--ink);color:var(--paper)}
+.stepbtns button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.prob{font-size:19px;margin:2px 0 4px!important}
+.ans{display:inline-block;border:2.5px solid var(--ink);border-radius:6px;padding:0 10px;font-weight:900;background:var(--paper)}
+.fb{margin:10px 0 0;padding:8px 12px;border-left:5px solid var(--bad);background:var(--badbg);border-radius:0 6px 6px 0;font-size:16px}
+.fb b{font-weight:900}
+.am{display:inline-grid;margin:6px 0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.am .lb{display:grid;place-items:center;padding:4px 8px;color:var(--ink);font-weight:900}
+.am .c{border:2px solid var(--ink);margin:-1px 0 0 -1px;display:grid;place-items:center;padding:8px 6px;min-height:62px}
+.am .c.g{background:var(--box)}
+.am input.b{width:3.6em}
+.yn button.on::after{content:"X"}
+.yn button.on.ok,.yn button.on.no{color:var(--ink)}
+table.yntab{border-collapse:collapse;margin-top:6px}
+table.yntab td,table.yntab th{padding:6px 12px;text-align:left}
+table.yntab th{text-align:center}
+.yn td:first-child{font-weight:700;padding-right:24px}
+.strat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}
+.strat .card{border:2px solid var(--ink);border-radius:10px;padding:10px 14px;background:var(--paper)}
+.strat h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.strat p{margin:0;font-size:16px}
+.inline{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.inline .it{display:flex;gap:8px;align-items:center}
+.vert[data-rows] .v input.b{width:4.4em}
+.printonly{display:none}
+@media print{
+ :root{--bg:#fff;--paper:#fff;--ink:#111;--muted:#444;--line:#999;--box:#eee}
+ body{background:#fff;padding:0;font-size:16px}
+ .namebar{margin-bottom:46px}
+ .sheet{box-shadow:none;max-width:none;padding:0 4px;border-radius:0}
+ .bar,.stepbtns,.pad .tools,.fb,.screenonly{display:none!important}
+ .printonly{display:inline}
+ .steps li.hide{display:grid!important}
+ .steps li{padding:5px 10px;margin:4px 0}
+ .q,.steps li,.am,.vert,.strat .card,table.yntab{break-inside:avoid}
+ .lesson,.sec{break-after:avoid}
+ .example{break-inside:auto}
+ input.b{color:transparent!important;background:transparent!important}
+ .opt.on{background:transparent;border-color:var(--line)} .opt.on .l{background:transparent;color:var(--ink);border-color:var(--ink)}
+ .yn button.on::after{content:""}
+ .pad{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<style>
+.svgpic{max-width:100%;height:auto;display:block;margin:8px 0}
+.svgpic .o{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.svgpic .g{fill:var(--box);stroke:var(--ink);stroke-width:2}
+.svgpic .d{fill:var(--ink)}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:10px 0}
+.cards2 .card{border:2px solid var(--ink);border-radius:10px;padding:0 14px 12px;background:var(--paper)}
+.cards2 .card h3{margin:0 -14px 10px;padding:6px 14px;background:var(--ink);color:var(--paper);font-size:17px;font-weight:900;border-radius:8px 8px 0 0}
+.vocab{background:var(--box);border:1.5px solid var(--ink);border-radius:10px;padding:10px 16px;margin:10px 0 6px}
+.vocab h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.vocab p{margin:6px 0}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 18px}
+.ways div{display:flex;gap:10px;align-items:center}
+.ways .n{background:var(--ink);color:var(--paper);font-weight:900;border-radius:3px;padding:0 8px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}
+.frac input.b{width:2.4em;margin:1px 0}
+.frac .bar{width:2.8em;border-top:2.5px solid var(--ink)}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.stories .card{border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px}
+.selfcheck{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--box);border-radius:99px;padding:8px 16px;margin-top:20px;font-weight:700}
+.wayline{margin-top:6px}
+</style><style>
+.lbar{background:var(--ink);color:var(--paper);border-radius:6px;padding:6px 14px;margin:26px 0 10px;font-weight:900;font-size:18px}
+.lbar small{font-size:13px;margin-right:10px;opacity:.85}
+.bm{display:inline-block;margin:10px 0 6px;max-width:100%;overflow-x:auto}
+.bm .row{display:flex}
+.bm .bx{min-width:64px;height:46px;border:2.5px solid var(--ink);margin-left:-2.5px;display:grid;place-items:center;font-weight:900;font-size:20px;background:var(--box);padding:0 4px}
+.bm .bx:first-child{margin-left:0}
+.bm .bx.e{background:var(--paper)}
+.bm .gp{min-width:110px;height:46px;border-top:2.5px dashed var(--ink);border-bottom:2.5px dashed var(--ink);display:grid;place-items:center;font-weight:900;color:var(--muted);letter-spacing:.2em}
+.bm .br{border:2px solid var(--ink);border-top:none;height:9px;margin-top:4px}
+.bm .br.up{border-top:2px solid var(--ink);border-bottom:none;margin:0 0 4px}
+.bm .lab{text-align:center;font-weight:700;font-size:16px}
+.bm .bx input.b{width:2.4em;margin:0}
+.bm .lab input.b{width:2.4em}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 16px;margin:8px 0}
+.parts div{border-left:5px solid var(--ink);padding:4px 10px;background:var(--paper)}
+table.wt{border-collapse:collapse;margin:6px 0;font-size:16px}
+table.wt td,table.wt th{border:1.5px solid var(--ink);padding:5px 12px;text-align:left}
+table.wt th{background:var(--box)}
+</style><style>
+.pq{border-collapse:collapse;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;margin:8px 0}
+.pq td{padding:2px 8px;text-align:right}
+.pq td.n{min-width:90px}
+.pq tr.sub td.n{border-bottom:2.5px solid var(--ink)}
+.pq td.pqr{text-align:left;color:var(--muted);font-weight:700;font-size:16px;border-left:2px dashed var(--line);padding-left:14px}
+.pq td.dv{border-right:2.5px solid var(--ink);border-top:none}
+.pq tr.top td.n{border-top:2.5px solid var(--ink)}
+.pq input.b{width:3.2em}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}
+.rules div{border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:var(--paper)}
+.rules b.r{display:inline-block;background:var(--ink);color:var(--paper);border-radius:4px;padding:0 8px;margin-right:6px}
+.fx{display:flex;flex-wrap:wrap;gap:8px 34px}
+</style><div class="sheet">
+<div class="tab"><small>LESSON 6.7</small><b>Guided Notes</b></div>
+<div class="namebar"><label for="student">Name</label><input id="student" autocomplete="off"></div>
+<h1>Apply Division Rules for 1 and 0</h1>
+<p class="sub">Grade 3 • Module 6 • Lesson 7</p>
+<div class="ican"><span>I Can</span>use properties and visual models to apply the rules for dividing with 1 and 0.</div>
+<div class="directions"><span class="screenonly"><b>How to use these notes:</b> Follow along with your teacher. Type your answers in the blanks and draw in the drawing boxes. Tap <b>Show step 2</b> in an example to see the next step. When you finish, tap <b>Check my answers</b>.</span><span class="printonly"><b>Directions:</b> Follow along and fill in the blanks.</span></div>
+<div class="sec"><span class="star">★</span><h2>Spark: Muffins and Plates</h2></div>
+<div class="q first"><span class="qn">1</span><div><p>Nina has <b>4 muffins</b> and <b>4 plates</b>. She puts an equal number on each plate. Ben has <b>4 muffins</b> and <b>1 plate</b>. He puts all the muffins on the plate.</p><div class="cards2"><div class="card"><h3>Nina</h3><svg class="svgpic" viewBox="0 0 330 66" width="330" role="img" aria-label="4 plates of 1 and 0 left over"><rect class="o" x="10" y="10" width="70" height="46" rx="18"/><circle class="d" cx="37.5" cy="33.0" r="4.5"/><rect class="o" x="90" y="10" width="70" height="46" rx="18"/><circle class="d" cx="117.5" cy="33.0" r="4.5"/><rect class="o" x="170" y="10" width="70" height="46" rx="18"/><circle class="d" cx="197.5" cy="33.0" r="4.5"/><rect class="o" x="250" y="10" width="70" height="46" rx="18"/><circle class="d" cx="277.5" cy="33.0" r="4.5"/></svg><p><input class="b w2" data-a="4" inputmode="numeric" autocomplete="off" aria-label="answer"> ÷ <input class="b w2" data-a="4" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"> muffin on each plate</p></div><div class="card"><h3>Ben</h3><svg class="svgpic" viewBox="0 0 330 66" width="330" role="img" aria-label="1 plates of 4 and 0 left over"><rect class="o" x="10" y="10" width="70" height="46" rx="18"/><circle class="d" cx="37.5" cy="26.5" r="4.5"/><circle class="d" cx="52.5" cy="26.5" r="4.5"/><circle class="d" cx="37.5" cy="39.5" r="4.5"/><circle class="d" cx="52.5" cy="39.5" r="4.5"/></svg><p><input class="b w2" data-a="4" inputmode="numeric" autocomplete="off" aria-label="answer"> ÷ <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b w2" data-a="4" inputmode="numeric" autocomplete="off" aria-label="answer"> muffins on the plate</p></div></div><p class="fb" hidden><b>Hint:</b> Count the plates. That is the divisor. Share the muffins equally.</p></div></div><div class="talk"><b>Turn and Talk</b> What if Nina had 0 muffins and 4 plates? How many muffins would be on each plate? &nbsp; <input class="b w2" data-a="0" inputmode="numeric" autocomplete="off" aria-label="answer"> muffins</div><div class="sec"><span class="star">★</span><h2>Build Understanding</h2></div>
+<div class="example wex"><span class="tag">WORKED EXAMPLE</span><div class="flex"><div style="flex:1 1 380px"><p class="prob">Ida has <b>5 muffins</b> and <b>1 plate</b>. How many muffins are on the plate?</p><ol class="steps"><li><span class="sn">STEP 1</span><span class="do">Draw 1 plate.</span><span class="why">There is only 1 group.</span></li><li><span class="sn">STEP 2</span><span class="do">Put all 5 muffins on the one plate.</span><span class="why">With only 1 group, everything goes in it.</span></li><li class="last"><span class="sn">STEP 3</span><span class="do">5 ÷ 1 = 5.</span><span class="why">Any number divided by 1 is that same number.</span></li></ol><div class="stepbtns"><button type="button" class="nx">Show step 2</button><button type="button" class="al">Show all steps</button></div></div><div style="flex:0 1 auto"><svg class="svgpic" viewBox="0 0 90 66" width="90" role="img" aria-label="1 plates of 5 and 0 left over"><rect class="o" x="10" y="10" width="70" height="46" rx="18"/><circle class="d" cx="30.0" cy="26.5" r="4.5"/><circle class="d" cx="45.0" cy="26.5" r="4.5"/><circle class="d" cx="60.0" cy="26.5" r="4.5"/><circle class="d" cx="30.0" cy="39.5" r="4.5"/><circle class="d" cx="45.0" cy="39.5" r="4.5"/></svg></div></div></div><div class="q first"><span class="qn">2</span><div><p>Herb has <b>5 muffins</b> and <b>5 plates</b>. He puts an equal number on each plate. How many are on each plate?</p><div class="pad" data-h="110" data-label="Show equal groups"></div><p><input class="b w2" data-a="5" inputmode="numeric" autocomplete="off" aria-label="answer"> ÷ <input class="b w2" data-a="5" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p class="fb" hidden><b>Hint:</b> Give each plate one muffin at a time. How many does each plate get?</p></div></div><div class="q"><span class="qn">3</span><div><p>Yin has <b>0 muffins</b> and <b>3 plates</b>. How many muffins are on each plate?</p><div class="pad" data-h="110" data-label="Show equal groups"></div><p><input class="b w2" data-a="0" inputmode="numeric" autocomplete="off" aria-label="answer"> ÷ <input class="b w2" data-a="3" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b w2" data-a="0" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p class="fb" hidden><b>Hint:</b> If there are no muffins to share, what can each plate get?</p></div></div><div class="talk"><b>Turn and Talk</b> Mona has 3 muffins and 0 plates. How can she separate the muffins equally onto plates? <i>(Think: can you make 0 groups?)</i></div><div class="sec"><span class="star">★</span><h2>The Four Division Rules</h2></div>
+<div class="rules"><div><b class="r">A</b>Any number divided by 1 equals <input class="b w8" data-a="that number/the number/the same number/itself/the same" autocomplete="off" aria-label="answer">.<br><i>8 ÷ 1 = 8</i></div><div><b class="r">B</b>Any number (except 0) divided by itself equals <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer">.<br><i>6 ÷ 6 = 1</i></div><div><b class="r">C</b>Zero divided by any number (except 0) equals <input class="b w2" data-a="0" inputmode="numeric" autocomplete="off" aria-label="answer">.<br><i>0 ÷ 7 = 0</i></div><div><b class="r">D</b>You <input class="b w5" data-a="cannot/can't/can not/not" autocomplete="off" aria-label="answer"> divide by 0.<br><i>3 ÷ 0 = no answer</i></div></div><div class="tip"><b>★ Memory trick:</b> 1 group gets it ALL. Same number? Each gets ONE. Nothing to share? Everyone gets ZERO. No groups? It CANNOT be done!</div><div class="sec"><span class="star">★</span><h2>Step It Out: Name the Rule</h2></div>
+<div class="q first"><span class="qn">4</span><div><p>Lu divides <b>4 oranges</b> equally into <b>4 bowls</b>. How many in each bowl?</p><p><input class="b w2" data-a="4" inputmode="numeric" autocomplete="off" aria-label="answer"> ÷ <input class="b w2" data-a="4" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>Which rule?</p><div class="mc" data-a="B"><button class="opt" data-v="A"><span class="l">A</span>Rule A</button><button class="opt" data-v="B"><span class="l">B</span>Rule B</button><button class="opt" data-v="C"><span class="l">C</span>Rule C</button><button class="opt" data-v="D"><span class="l">D</span>Rule D</button></div><p class="fb" hidden><b>Hint:</b> The dividend and divisor are the same number.</p></div></div><div class="q"><span class="qn">5</span><div><p>Jo divides <b>0 oranges</b> equally into <b>5 bowls</b>. How many in each bowl?</p><p><input class="b w2" data-a="0" inputmode="numeric" autocomplete="off" aria-label="answer"> ÷ <input class="b w2" data-a="5" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b w2" data-a="0" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>Which rule?</p><div class="mc" data-a="C"><button class="opt" data-v="A"><span class="l">A</span>Rule A</button><button class="opt" data-v="B"><span class="l">B</span>Rule B</button><button class="opt" data-v="C"><span class="l">C</span>Rule C</button><button class="opt" data-v="D"><span class="l">D</span>Rule D</button></div><p class="fb" hidden><b>Hint:</b> There are no oranges to share.</p></div></div><div class="q"><span class="qn">6</span><div><p>Al divides <b>8 oranges</b> equally into <b>1 bowl</b>. How many in the bowl?</p><p><input class="b w2" data-a="8" inputmode="numeric" autocomplete="off" aria-label="answer"> ÷ <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b w2" data-a="8" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>Which rule?</p><div class="mc" data-a="A"><button class="opt" data-v="A"><span class="l">A</span>Rule A</button><button class="opt" data-v="B"><span class="l">B</span>Rule B</button><button class="opt" data-v="C"><span class="l">C</span>Rule C</button><button class="opt" data-v="D"><span class="l">D</span>Rule D</button></div><p class="fb" hidden><b>Hint:</b> Only one bowl gets all the oranges.</p></div></div><div class="q"><span class="qn">7</span><div><p>Bruce divides <b>2 oranges</b> equally into <b>0 bowls</b>. Why can't you solve this?</p><textarea class="write" aria-label="explain"></textarea><p>Which rule?</p><div class="mc" data-a="D"><button class="opt" data-v="A"><span class="l">A</span>Rule A</button><button class="opt" data-v="B"><span class="l">B</span>Rule B</button><button class="opt" data-v="C"><span class="l">C</span>Rule C</button><button class="opt" data-v="D"><span class="l">D</span>Rule D</button></div><p class="fb" hidden><b>Hint:</b> Can you put oranges into bowls if there are no bowls?</p></div></div><div class="sec"><span class="star">★</span><h2>Check Understanding</h2></div>
+<div class="q first"><span class="qn">8</span><div><p>Rae divides <b>7 muffins</b> equally onto <b>7 plates</b>. How many muffins are on each plate?</p><p><input class="b w2" data-a="7" inputmode="numeric" autocomplete="off" aria-label="answer"> ÷ <input class="b w2" data-a="7" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p class="fb" hidden><b>Hint:</b> Same number of muffins and plates.</p></div></div><div class="sec"><span class="star">★</span><h2>On Your Own</h2></div>
+<div class="q first"><span class="qn">9</span><div><p><b>Model with Mathematics</b> Otis has <b>8 books</b> and <b>8 envelopes</b>. He puts an equal number in each envelope. How many books are in each envelope?</p><p><input class="b w2" data-a="8" inputmode="numeric" autocomplete="off" aria-label="answer"> ÷ <input class="b w2" data-a="8" inputmode="numeric" autocomplete="off" aria-label="answer"> = <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p class="fb" hidden><b>Hint:</b> Same number of books and envelopes.</p></div></div><div class="q"><span class="qn">10</span><div><p><b>Use Structure</b> Agnes has <b>5 tomatoes</b> and <b>0 plates</b>. How many tomatoes can she put on each plate? Explain.</p><div class="mc" data-a="C"><button class="opt" data-v="A"><span class="l">A</span>5</button><button class="opt" data-v="B"><span class="l">B</span>0</button><button class="opt" data-v="C"><span class="l">C</span>It cannot be done.</button><button class="opt" data-v="D"><span class="l">D</span>1</button></div><textarea class="write" aria-label="explain"></textarea><p class="fb" hidden><b>Hint:</b> Think about Rule D.</p></div></div><div class="q"><span class="qn">11</span><div><p>Divide. Find the quotient.</p><div class="fx"><p>2 ÷ 1 = <input class="b w2" data-a="2" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>5 ÷ 1 = <input class="b w2" data-a="5" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>0 ÷ 9 = <input class="b w2" data-a="0" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>3 ÷ 3 = <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>0 ÷ 1 = <input class="b w2" data-a="0" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>4 ÷ 4 = <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>9 ÷ 9 = <input class="b w2" data-a="1" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>0 ÷ 6 = <input class="b w2" data-a="0" inputmode="numeric" autocomplete="off" aria-label="answer"></p><p>7 ÷ 1 = <input class="b w2" data-a="7" inputmode="numeric" autocomplete="off" aria-label="answer"></p></div><p class="fb" hidden><b>Hint:</b> Use the four rules. Which rule matches each problem?</p></div></div><div class="q"><span class="qn">12</span><div><p>Does the equation have a quotient of 1? Mark Yes or No.</p><table class="yntab"><tr><th></th><th>Yes</th><th>No</th></tr><tr class="yn" data-a="Y"><td>6 ÷ 6</td><td><button data-v="Y" aria-label="Yes"></button></td><td><button data-v="N" aria-label="No"></button></td></tr><tr class="yn" data-a="N"><td>2 ÷ 1</td><td><button data-v="Y" aria-label="Yes"></button></td><td><button data-v="N" aria-label="No"></button></td></tr><tr class="yn" data-a="N"><td>0 ÷ 5</td><td><button data-v="Y" aria-label="Yes"></button></td><td><button data-v="N" aria-label="No"></button></td></tr><tr class="yn" data-a="Y"><td>4 ÷ 4</td><td><button data-v="Y" aria-label="Yes"></button></td><td><button data-v="N" aria-label="No"></button></td></tr></table><p class="fb" hidden><b>Hint:</b> Only a number divided by itself (not 0) equals 1.</p></div></div><div class="selfcheck">How did I do? <div class="mc"><button class="opt" data-v="A"><span class="l">A</span>★★★ I got it!</button><button class="opt" data-v="B"><span class="l">B</span>★★ Almost there</button><button class="opt" data-v="C"><span class="l">C</span>★ I need help</button></div></div>
+</div>
+<div class="bar"><button id="check" class="main" type="button">Check my answers</button><span id="score" class="score" aria-live="polite"></span>
+<button id="reset" type="button">Start over</button><span id="confirm" class="confirm" hidden>Erase all your answers? <button id="yes" type="button">Yes, erase</button><button id="no" type="button">Keep them</button></span></div>
+
+<script>
+(function(){
+const KEY = 'ws:' + document.title;
+const norm = s => String(s).toLowerCase().replace(/[\s,$]/g,'').replace(/\.$/,'');
+// ---- build vertical problems ----
+document.querySelectorAll('.vert[data-top]').forEach(v=>{
+  const top=v.dataset.top, bot=v.dataset.bot, rows=v.dataset.rows.split('|'), given=(v.dataset.given||'').split('|');
+  const notes=(v.dataset.notes||'').split('|'); let h='';
+  if(v.dataset.carry!=='no') h+=`<span class="s"></span><span class="v carry"><input class="b" aria-label="regrouped digits" inputmode="numeric"></span>`;
+  h+=`<span class="s"></span><span class="v">${top}</span><span class="s">×</span><span class="v">${bot}</span><span class="rule"></span>`;
+  rows.forEach((r,i)=>{
+    const last=i===rows.length-1, plus=i===rows.length-2;
+    if(last) h+=`<span class="rule"></span>`;
+    const cell = given[i]==='1' ? r : `<input class="b" data-a="${r}" inputmode="numeric" aria-label="row ${i+1}">`;
+    h+=`<span class="s">${plus?'+':''}</span><span class="v">${cell}${notes[i]?`<span class="note"> &nbsp;${notes[i]}</span>`:''}</span>`;
+  });
+  v.innerHTML=h;
+});
+// ---- tens rods ----
+document.querySelectorAll('.tens[data-groups]').forEach(t=>{
+  let h=''; for(let g=0;g<+t.dataset.groups;g++){h+='<div class="grp">'+'<div class="rod"></div>'.repeat(+t.dataset.per)+'</div>'} t.innerHTML=h;
+});
+// ---- multiple choice ----
+document.querySelectorAll('.mc').forEach(mc=>{
+  mc.querySelectorAll('.opt').forEach(o=>{o.type='button';o.addEventListener('click',()=>{
+    if(mc.dataset.multi!==undefined){o.classList.toggle('on')} else {mc.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on')}
+    mc.classList.remove('ok','no'); save();
+  })});
+});
+document.querySelectorAll('.yn').forEach(r=>{
+  r.querySelectorAll('button').forEach(b=>{b.type='button';b.addEventListener('click',()=>{
+    r.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');r.classList.remove('ok','no');save();})});
+});
+// ---- drawing pads ----
+document.querySelectorAll('.pad').forEach((p,pi)=>{
+  const h=+(p.dataset.h||200);
+  p.innerHTML=`<div class="tools"><span>${p.dataset.label||'Draw or show your work'}</span><button type="button" class="on" data-t="pen">Pen</button><button type="button" data-t="erase">Eraser</button><button type="button" data-t="clear">Clear</button></div><canvas aria-label="drawing space"></canvas>`;
+  const cv=p.querySelector('canvas'), cx=cv.getContext('2d'); let mode='pen', down=false, last=null;
+  function size(){const img=cv.width?cv.toDataURL():null; const r=window.devicePixelRatio||1; const w=cv.clientWidth||p.clientWidth;
+    cv.width=w*r; cv.height=h*r; cv.style.height=h+'px'; cx.setTransform(r,0,0,r,0,0); cx.lineCap='round'; cx.lineJoin='round';
+    if(img){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,w,h);im.src=img}}
+  size(); let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});
+  const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.addEventListener('pointerdown',e=>{down=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!down)return;const q=pos(e);cx.globalCompositeOperation=mode==='erase'?'destination-out':'source-over';
+    cx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--pen').trim()||'#1f5fbf';cx.lineWidth=mode==='erase'?22:3;
+    cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(q[0],q[1]);cx.stroke();last=q});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>{down=false}));
+  p.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.t==='clear'){cx.clearRect(0,0,cv.width,cv.height);return}
+    mode=b.dataset.t;p.querySelectorAll('.tools button').forEach(x=>x.classList.toggle('on',x===b))}));
+});
+// ---- save / restore typed answers ----
+const fields=()=>[...document.querySelectorAll('input.b, textarea.write, #student')];
+function save(){try{const d={f:fields().map(i=>i.value),m:[...document.querySelectorAll('.opt,.yn button')].map(o=>o.classList.contains('on')?1:0)};localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){fields().forEach((i,k)=>{if(d.f[k]!=null)i.value=d.f[k]});
+  [...document.querySelectorAll('.opt,.yn button')].forEach((o,k)=>o.classList.toggle('on',!!d.m[k]))}}catch(e){}
+document.addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('ok','no');save()});
+// ---- check ----
+const score=document.getElementById('score');
+document.getElementById('check').addEventListener('click',()=>{
+  let right=0,total=0;
+  document.querySelectorAll('input.b[data-a]').forEach(i=>{total++;const ok=i.dataset.a.split('/').some(a=>norm(a)===norm(i.value));
+    i.classList.toggle('ok',ok);i.classList.toggle('no',!ok);if(ok)right++});
+  document.querySelectorAll('.mc[data-a]').forEach(mc=>{total++;const pick=[...mc.querySelectorAll('.opt.on')].map(o=>o.dataset.v).sort().join('');
+    const ok=pick===mc.dataset.a.split('').sort().join('');mc.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no'));
+    mc.querySelectorAll('.opt.on').forEach(o=>o.classList.add(ok?'ok':'no'));if(!pick)mc.querySelectorAll('.opt').forEach(o=>o.classList.add('no'));if(ok)right++});
+  document.querySelectorAll('.yn[data-a]').forEach(r=>{total++;const on=r.querySelector('button.on');const ok=!!on&&on.dataset.v===r.dataset.a;
+    r.querySelectorAll('button').forEach(b=>b.classList.remove('ok','no'));(on||r.querySelector('button')).classList.add(ok?'ok':'no');if(ok)right++});
+  score.textContent=`${right} of ${total} correct. Green is right. Red needs another try.`;
+});
+const reset=document.getElementById('reset'), conf=document.getElementById('confirm');
+reset.addEventListener('click',()=>{conf.hidden=false;reset.hidden=true});
+document.getElementById('no').addEventListener('click',()=>{conf.hidden=true;reset.hidden=false});
+document.getElementById('yes').addEventListener('click',()=>{fields().forEach(i=>{if(i.id!=='student')i.value='';i.classList.remove('ok','no')});
+  document.querySelectorAll('.on').forEach(o=>{if(!o.closest('.tools'))o.classList.remove('on')});document.querySelectorAll('.ok,.no').forEach(o=>o.classList.remove('ok','no'));
+  score.textContent='';conf.hidden=true;reset.hidden=false;save()});
+})();
+</script>
+
+<script>
+(function(){
+document.querySelectorAll('.wex').forEach(w=>{
+  const li=[...w.querySelectorAll('.steps li')]; let n=1;
+  const nx=w.querySelector('.nx'), al=w.querySelector('.al');
+  function show(){li.forEach((l,i)=>l.classList.toggle('hide',i>=n)); if(n>=li.length){nx.hidden=true;al.textContent='Hide the steps';}else{nx.hidden=false;al.textContent='Show all steps';nx.textContent='Show step '+(n+1);}}
+  nx.addEventListener('click',()=>{n=Math.min(li.length,n+1);show();li[n-1].scrollIntoView({block:'nearest',behavior:'smooth'})});
+  al.addEventListener('click',()=>{n=(n>=li.length)?1:li.length;show()});
+  show();
+});
+document.getElementById('check').addEventListener('click',()=>{
+  document.querySelectorAll('.q').forEach(q=>{const f=q.querySelector('.fb'); if(f) f.hidden=!q.querySelector('.no');});
+  const s=document.getElementById('score'); if(s && /^(\d+) of \1 /.test(s.textContent)) s.textContent='All correct! You are ready for the test. ★';
+});
+document.getElementById('yes').addEventListener('click',()=>document.querySelectorAll('.fb').forEach(f=>f.hidden=true));
+})();
+</script>
+</body>
+</html>
